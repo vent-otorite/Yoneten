@@ -1,0 +1,125 @@
+/* Phone layout: below 768px. The sidebar becomes an off-canvas drawer. */
+.yoneten-container {
+  --dashboard-gap: 14px;
+  padding: 12px;
+}
+.site-header { gap: 8px; padding-bottom: 16px; }
+.brand { font-size: 21px; gap: 6px; }
+.brand-icon { width: 25px; height: 25px; }
+.header-actions { gap: 4px; margin-left: auto; }
+.user-details, .user-profile > .small-icon { display: none; }
+.user-profile { padding: 3px; }
+.icon-button { flex-shrink: 0; }
+
+/* Without JavaScript, the same vertical navigation is visible in the page. */
+.navigation-panel {
+  order: 3;
+  width: 100%;
+  margin: 0;
+  padding: 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 24px;
+  background: var(--color-card);
+}
+
+/* The script enables the drawer only after its handlers are registered. */
+.navigation-ready .icon-button.sidebar-toggle, .navigation-ready .icon-button.sidebar-close { display: grid; }
+.navigation-ready .navigation-panel {
+  position: fixed;
+  z-index: 20;
+  inset: 0 auto 0 0;
+  width: min(310px, calc(100% - 32px));
+  height: 100vh;
+  height: 100dvh;
+  padding: max(16px, env(safe-area-inset-top)) 14px max(16px, env(safe-area-inset-bottom));
+  border-radius: 0 24px 24px 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  visibility: hidden;
+  transform: translateX(-100%);
+  transition: transform 220ms ease, visibility 220ms;
+}
+.navigation-ready .sidebar-heading { padding: 0 0 18px 12px; }
+.navigation-ready .sidebar-backdrop {
+  display: block;
+  position: fixed;
+  z-index: 19;
+  inset: 0;
+  background: rgb(0 0 0 / 58%);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 220ms ease, visibility 220ms;
+}
+.sidebar-open { overflow: hidden; }
+.sidebar-open .navigation-panel { visibility: visible; transform: translateX(0); transition: transform 220ms ease; }
+.sidebar-open .sidebar-backdrop { opacity: 1; visibility: visible; }
+
+.dashboard { grid-template-columns: minmax(0, 1fr); }
+.dashboard-card { padding: 18px; border-radius: 24px; }
+.card-header { margin-bottom: 16px; }
+.course-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
+.course-name, .event-title { white-space: normal; overflow-wrap: anywhere; }
+.progress-track { height: 128px; }
+.calendar-grid { gap: 4px; font-size: 12px; }
+.calendar-day { width: 100%; max-width: 52px; justify-self: center; }
+.performance-chart { height: 180px; }
+.chart-legend { flex-wrap: wrap; gap: 8px 16px; }
+.event { grid-template-columns: 66px minmax(0, 1fr) auto; gap: 8px; }
+
+@media (width < 380px) {
+  .header-actions { flex-basis: 100%; justify-content: flex-end; }
+  .dashboard-card { padding: 14px; }
+  .card-heading h2 { font-size: 18px; }
+  .student-count { font-size: 26px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navigation-ready .navigation-panel, .navigation-ready .sidebar-backdrop, .sidebar-open .navigation-panel { transition: none; }
+}
+
+/* Inner pages: single-column cards and touch-friendly controls. */
+.page-heading h1 { font-size: 26px; }
+.course-list, .grades-layout, .settings-layout { grid-template-columns: minmax(0, 1fr); }
+.attendance-totals { gap: 8px; }
+.attendance-totals .page-card { padding: 12px 8px; border-radius: 18px; text-align: center; }
+.attendance-totals .card-subtitle { font-size: 12px; }
+.summary-number { font-size: 28px; }
+.attendance-actions { width: 100%; justify-content: space-between; gap: 8px; }
+.attendance-options button { min-height: 40px; padding-inline: 9px; }
+.attendance-row { gap: 8px; }
+.student-search { max-width: 100%; }
+.gpa-chart { min-width: 440px; }
+@media (width < 380px) {
+  .attendance-actions { align-items: flex-start; flex-direction: column; }
+  .attendance-options { width: 100%; }
+}
+
+.scroll-hint { display: block; }
+
+/* Login role selection stacks on narrow phones. */
+.login-page { padding: 12px; align-items: start; }
+.login-layout { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.login-intro, .login-roles { padding: 22px; border-radius: 24px; }
+.login-intro { gap: 22px; }
+.login-intro h1 { font-size: 32px; margin-bottom: 8px; }
+.login-intro .demo-note { display: none; }
+.role-link { padding: 12px; gap: 10px; min-height: 72px; }
+
+/* Student and teacher portals. */
+.portal-metrics, .portal-metrics--three, .teacher-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.portal-metrics .metric-card { padding: 14px; border-radius: 20px; }
+.metric-number { font-size: 28px; }
+.student-grid, .profile-layout, .week-grid, .teacher-tools { grid-template-columns: minmax(0, 1fr); }
+.portal-list > li { gap: 8px; }
+.list-progress { flex-basis: 28%; }
+
+/* Role dashboards: preserve readable bars and stack panels on phones. */
+.role-overview .course-grid,
+.role-overview.teacher-overview .course-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.role-overview .role-middle { grid-column: 1 / -1; }
+.role-overview .role-list-item { padding: 10px 0; }
+.role-overview .week-day { min-height: 48px; }
+@media (width < 380px) {
+  .role-overview .comparison-row { gap: 5px; font-size: 12px; }
+  .role-overview .comparison-value { min-width: 30px; }
+}

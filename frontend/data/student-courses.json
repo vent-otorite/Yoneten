@@ -1,0 +1,47 @@
+[
+  {
+    "code": "MTH-201",
+    "name": "Mathematics",
+    "teacher": "Mr. Imran",
+    "progress": 72,
+    "nextClass": "Today, 10:00 am",
+    "room": "Room 101",
+    "score": 88
+  },
+  {
+    "code": "PHY-210",
+    "name": "Physics",
+    "teacher": "Ms. Hina",
+    "progress": 58,
+    "nextClass": "Today, 12:00 pm",
+    "room": "Lab 2",
+    "score": 79
+  },
+  {
+    "code": "CHM-105",
+    "name": "Chemistry",
+    "teacher": "Dr. Kamran",
+    "progress": 85,
+    "nextClass": "Fri, 09:00 am",
+    "room": "Lab 1",
+    "score": 91
+  },
+  {
+    "code": "ENG-120",
+    "name": "English Literature",
+    "teacher": "Ms. Sadia",
+    "progress": 40,
+    "nextClass": "Tomorrow, 08:00 am",
+    "room": "Room 204",
+    "score": 84
+  },
+  {
+    "code": "CS-150",
+    "name": "Computer Science",
+    "teacher": "Mr. Faisal",
+    "progress": 64,
+    "nextClass": "Fri, 11:00 am",
+    "room": "Lab 3",
+    "score": 95
+  }
+]

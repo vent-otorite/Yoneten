@@ -1,0 +1,26 @@
+[
+  {
+    "title": "Algebra worksheet 7",
+    "course": "Mathematics",
+    "due": "Due today",
+    "done": false
+  },
+  {
+    "title": "Lab report: Motion",
+    "course": "Physics",
+    "due": "Due Dec 12",
+    "done": false
+  },
+  {
+    "title": "Essay: Hamlet Act II",
+    "course": "English Literature",
+    "due": "Due Dec 14",
+    "done": false
+  },
+  {
+    "title": "Periodic table quiz",
+    "course": "Chemistry",
+    "due": "Submitted",
+    "done": true
+  }
+]

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Attendance on Yoneten University.">
+    <title>Attendance — Yoneten</title>
+    <link rel="icon" href="assets/icons/graduation-cap.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <link rel="stylesheet" href="css/student.css">
+    <link rel="stylesheet" href="css/university.css">
+    <link rel="stylesheet" href="css/tablet.css" media="(768px <= width < 1200px)">
+    <link rel="stylesheet" href="css/phone.css" media="(width < 768px)">
+    <script src="js/navigation.js" defer></script>
+    <script src="data/university-seed.js" defer></script>
+    <script src="js/university-store.js" defer></script>
+    <script src="js/university-ui.js" defer></script>
+    <script src="js/teacher-context.js" defer></script>
+    <script src="js/lecture-attendance.js" defer></script>
+  </head>
+
+  <body data-portal="teacher">
+    <div class="yoneten-container">
+      <!-- Header: brand, navigation, account and actions -->
+      <header class="site-header">
+        <button class="icon-button sidebar-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation-panel">
+          <img src="assets/icons/menu.svg" alt="">
+        </button>
+        <a class="brand" href="teacher.html" data-teacher-link="teacher.html">
+          <img class="brand-icon" src="assets/icons/graduation-cap.svg" alt="">
+          Yoneten
+        </a>
+
+        <div class="navigation-panel" id="navigation-panel">
+          <div class="sidebar-heading">
+            <span id="sidebar-title">Teacher portal</span>
+            <button class="icon-button sidebar-close" type="button" aria-label="Close navigation">
+              <img src="assets/icons/x.svg" alt="">
+            </button>
+          </div>
+          <nav class="main-navigation" aria-label="Main navigation">
+            <a class="navigation-link" href="teacher.html" data-teacher-link="teacher.html"><span class="navigation-icon navigation-icon--overview" aria-hidden="true"></span>Overview</a>
+            <a class="navigation-link" href="teacher-students.html" data-teacher-link="teacher-students.html"><span class="navigation-icon navigation-icon--students" aria-hidden="true"></span>Students</a>
+            <a class="navigation-link" href="teacher-courses.html" data-teacher-link="teacher-courses.html"><span class="navigation-icon navigation-icon--courses" aria-hidden="true"></span>Courses</a>
+            <a class="navigation-link navigation-link--active" href="teacher-attendance.html" data-teacher-link="teacher-attendance.html" aria-current="page"><span class="navigation-icon navigation-icon--attendance" aria-hidden="true"></span>Attendance</a>
+            <a class="navigation-link" href="teacher-grades.html" data-teacher-link="teacher-grades.html"><span class="navigation-icon navigation-icon--grades" aria-hidden="true"></span>Grades</a>
+          </nav>
+        </div>
+        <div class="sidebar-backdrop" aria-hidden="true"></div>
+
+        <div class="header-actions">
+
+
+          <a class="user-profile" href="teacher-login.html" aria-label="Switch demo teacher">
+            <span class="user-avatar">TS</span>
+            <div class="user-details">
+              <p class="user-name">Teaching staff</p>
+              <p class="user-role">Teacher</p>
+            </div>
+            <img class="small-icon" src="assets/icons/chevron-down.svg" alt="">
+          </a>
+
+          <a class="icon-button" href="index.html" aria-label="Log out" title="Return to sign in">
+            <img src="assets/icons/log-out.svg" alt="">
+          </a>
+        </div>
+      </header>
+
+      <main class="page-content" aria-labelledby="page-title">
+        <header class="page-heading">
+          <div><h1 id="page-title">Attendance</h1><p class="page-subtitle">Mark Present, Absent or Leave for your assigned lectures.</p></div>
+        </header>
+        <p id="storage-warning" class="notice-strip error" hidden>Browser storage is unavailable. Open Yoneten using the local HTTP server described in README.md to persist changes across pages.</p>
+        <p id="workflow-message" class="notice-strip" role="status" aria-live="polite" hidden></p>
+        <noscript><p class="notice-strip">JavaScript is required to use the university workflow.</p></noscript>
+        <section class="dashboard-card workflow-card">
+          <div class="workflow-top"><div><h2>Select course and session</h2><p class="workflow-subtitle">Choose the offering before selecting the lecture date.</p></div></div>
+          <div id="offering-picker"></div>
+          <p id="selection-note" class="workflow-note">Choose a course first.</p>
+        </section>
+        <section id="calendar-workspace" class="dashboard-card workflow-card" hidden>
+          <div class="workflow-top"><div><h2 id="calendar-title"></h2><p id="calendar-subtitle" class="workflow-subtitle"></p></div></div>
+          <div class="calendar-workspace">
+            <div class="lecture-calendar" aria-label="Lecture calendar">
+              <div class="calendar-header"><button id="calendar-prev" type="button" class="calendar-move" aria-label="Previous month">‹</button><h3 id="calendar-month" aria-live="polite"></h3><button id="calendar-next" type="button" class="calendar-move" aria-label="Next month">›</button></div>
+              <div class="calendar-week" aria-hidden="true"><span class="calendar-weekday">Mon</span><span class="calendar-weekday">Tue</span><span class="calendar-weekday">Wed</span><span class="calendar-weekday">Thu</span><span class="calendar-weekday">Fri</span><span class="calendar-weekday">Sat</span><span class="calendar-weekday">Sun</span></div>
+              <div id="calendar-days" class="calendar-week"></div>
+              <p id="calendar-legend" class="calendar-legend"></p>
+            </div>
+            <div class="lecture-picker"><h3 id="lecture-times-title" style="margin:0;font-size:18px;font-weight:500">Choose a lecture date</h3><div id="lecture-times" class="workflow-list"></div></div>
+          </div>
+        </section>
+        <section id="register-panel" class="dashboard-card workflow-card" hidden>
+          <div class="workflow-top"><div><h2 id="register-title"></h2><p id="register-subtitle" class="workflow-subtitle"></p></div></div>
+          <div id="register-totals" class="register-totals" aria-live="polite"></div>
+          <ul id="register-students"></ul>
+          <div id="register-history"></div>
+          <div class="workflow-top" style="margin:16px 0 0">
+            <p id="save-status" class="workflow-subtitle" role="status"></p>
+            <div id="register-actions" class="workflow-actions"><button type="button" id="all-present" class="secondary-button">Mark all present</button><button type="button" id="save-register" class="primary-button">Save attendance</button></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

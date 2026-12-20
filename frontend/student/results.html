@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Student portal — Results.">
+    <title>Results — Yoneten student</title>
+    <link rel="icon" href="../assets/icons/graduation-cap.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/pages.css">
+    <link rel="stylesheet" href="../css/student.css">
+    <link rel="stylesheet" href="../css/university.css">
+    <link rel="stylesheet" href="../css/tablet.css" media="(768px <= width < 1200px)">
+    <link rel="stylesheet" href="../css/phone.css" media="(width < 768px)">
+    <script src="../js/navigation.js" defer></script>
+    <script src="../data/university-seed.js" defer></script>
+    <script src="../js/university-store.js" defer></script>
+    <script src="../js/university-ui.js" defer></script>
+    <script src="../js/student-university.js" defer></script>
+  </head>
+  <body class="student-portal">
+    <div class="yoneten-container">
+      <!-- Shared student header and responsive navigation -->
+      <header class="site-header">
+        <button class="icon-button sidebar-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation-panel">
+          <img src="../assets/icons/menu.svg" alt="">
+        </button>
+        <a class="brand" href="index.html">
+          <img class="brand-icon" src="../assets/icons/graduation-cap.svg" alt="">
+          Yoneten
+        </a>
+        <div class="navigation-panel" id="navigation-panel">
+          <div class="sidebar-heading">
+            <span id="sidebar-title">Student portal</span>
+            <button class="icon-button sidebar-close" type="button" aria-label="Close navigation">
+              <img src="../assets/icons/x.svg" alt="">
+            </button>
+          </div>
+          <nav class="main-navigation" aria-label="Student navigation">
+            <a class="navigation-link" href="index.html"><span class="navigation-icon navigation-icon--overview" aria-hidden="true"></span>Overview</a>
+            <a class="navigation-link" href="courses.html"><span class="navigation-icon navigation-icon--courses" aria-hidden="true"></span>Courses</a>
+            <a class="navigation-link" href="timetable.html"><span class="navigation-icon navigation-icon--timetable" aria-hidden="true"></span>Timetable</a>
+            <a class="navigation-link" href="assignments.html"><span class="navigation-icon navigation-icon--assignments" aria-hidden="true"></span>Assignments</a>
+            <a class="navigation-link navigation-link--active" href="results.html" aria-current="page"><span class="navigation-icon navigation-icon--results" aria-hidden="true"></span>Results</a>
+            <a class="navigation-link" href="profile.html"><span class="navigation-icon navigation-icon--profile" aria-hidden="true"></span>Profile</a>
+          </nav>
+        </div>
+        <div class="sidebar-backdrop" aria-hidden="true"></div>
+        <div class="header-actions">
+          <a class="user-profile" href="profile.html" aria-label="Open student profile">
+            <span class="user-avatar">AK</span>
+            <div class="user-details">
+              <p class="user-name">Ayesha Khan</p>
+              <p class="user-role">Student</p>
+            </div>
+          </a>
+          <a class="icon-button" href="../index.html" aria-label="Log out" title="Return to sign in">
+            <img src="../assets/icons/log-out.svg" alt="">
+          </a>
+        </div>
+      </header>
+
+      <main class="page-content" aria-labelledby="page-title">
+        <header class="page-heading">
+          <div>
+            <h1 id="page-title">Results &amp; attendance</h1>
+            <p class="page-subtitle">Original sample grades and attendance baseline; saved lecture marks appear below</p>
+          </div>
+        </header>
+
+        <section class="portal-metrics portal-metrics--three" aria-label="Summary">
+          <article class="dashboard-card page-card metric-card">
+            <p class="card-subtitle"><img class="small-icon" src="../assets/icons/grades.svg" alt="">GPA</p>
+            <p class="metric-number">3.80<span class="unit"> / 4</span></p>
+            <p class="metric-caption">Out of 4.00</p>
+          </article>
+          <article class="dashboard-card page-card metric-card">
+            <p class="card-subtitle"><img class="small-icon" src="../assets/icons/courses.svg" alt="">Average score</p>
+            <p class="metric-number">87.4<span class="unit">%</span></p>
+            <p class="metric-caption">Unweighted course average</p>
+          </article>
+          <article class="dashboard-card page-card metric-card">
+            <p class="card-subtitle"><img class="small-icon" src="../assets/icons/calendar-days.svg" alt="">Attendance</p>
+            <p class="metric-number">96<span class="unit">%</span></p>
+            <p class="metric-caption">Recorded attendance</p>
+          </article>
+        </section>
+
+        <div class="student-grid">
+          <section class="dashboard-card page-card">
+            <div class="panel-heading">
+              <h2>Course scores</h2>
+            </div>
+            <ul class="portal-list">
+              <li>
+                <div class="list-main">
+                  <p class="list-label">Mathematics</p>
+                  <p class="detail-text">MTH-201</p>
+                </div>
+                <div class="list-progress"><progress class="linear-progress" value="88" max="100" aria-label="Mathematics score">88%</progress></div>
+                <span class="list-value">88%</span>
+              </li>
+              <li>
+                <div class="list-main">
+                  <p class="list-label">Physics</p>
+                  <p class="detail-text">PHY-210</p>
+                </div>
+                <div class="list-progress"><progress class="linear-progress" value="79" max="100" aria-label="Physics score">79%</progress></div>
+                <span class="list-value">79%</span>
+              </li>
+              <li>
+                <div class="list-main">
+                  <p class="list-label">Chemistry</p>
+                  <p class="detail-text">CHM-105</p>
+                </div>
+                <div class="list-progress"><progress class="linear-progress" value="91" max="100" aria-label="Chemistry score">91%</progress></div>
+                <span class="list-value">91%</span>
+              </li>
+              <li>
+                <div class="list-main">
+                  <p class="list-label">English Literature</p>
+                  <p class="detail-text">ENG-120</p>
+                </div>
+                <div class="list-progress"><progress class="linear-progress" value="84" max="100" aria-label="English Literature score">84%</progress></div>
+                <span class="list-value">84%</span>
+              </li>
+              <li>
+                <div class="list-main">
+                  <p class="list-label">Computer Science</p>
+                  <p class="detail-text">CS-150</p>
+                </div>
+                <div class="list-progress"><progress class="linear-progress" value="95" max="100" aria-label="Computer Science score">95%</progress></div>
+                <span class="list-value">95%</span>
+              </li>
+            </ul>
+          </section>
+          <section class="dashboard-card page-card">
+            <div class="panel-heading">
+              <h2>Attendance</h2>
+            </div>
+            <p class="card-subtitle">Overall recorded attendance</p>
+            <p class="metric-number">96<span class="unit">%</span></p>
+            <div class="course-card-progress">
+              <progress class="linear-progress" value="96" max="100" aria-label="Overall attendance">96%</progress>
+            </div>
+            <p class="metric-caption">The supplied sample contains a percentage only, not a dated attendance history.</p>
+          </section>
+        </div>
+        <section class="dashboard-card page-card student-history" aria-labelledby="history-heading">
+          <div class="workflow-top"><div><h2 id="history-heading">Saved lecture attendance</h2><p class="workflow-subtitle">Actual marks saved by university faculty in this browser.</p></div><label class="field">Course<select id="personal-attendance-course"></select></label></div>
+          <div id="personal-attendance-totals" class="register-totals" aria-live="polite"></div><ul id="personal-attendance-history"></ul>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

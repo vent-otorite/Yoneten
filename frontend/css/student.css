@@ -1,0 +1,135 @@
+/* Student portal and teacher landing page.
+   Shared cards, colors, buttons and navigation come from styles.css/pages.css. */
+
+.portal-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--dashboard-gap);
+}
+
+.metric-card {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+.metric-card .card-subtitle { display: flex; align-items: center; gap: 10px; }
+.metric-number {
+  font-size: clamp(26px, 3vw, 38px);
+  line-height: 1.15;
+  font-weight: 500;
+  letter-spacing: -.03em;
+}
+.metric-number .unit { font-size: .6em; color: var(--color-muted-text); }
+.metric-caption { color: var(--color-muted-text); font-size: 13px; }
+
+.student-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: var(--dashboard-gap);
+  align-items: start;
+}
+.student-grid .dashboard-card { min-height: 0; }
+.student-grid .wide-panel { grid-column: 1 / -1; }
+
+.panel-link { color: var(--color-primary-soft); font-size: 14px; }
+.panel-link:hover { text-decoration: underline; }
+.panel-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.panel-heading h2 { font-size: 20px; font-weight: 500; }
+
+/* Compact lists on the Overview, Assignments and Results pages. */
+.portal-list { display: grid; gap: 0; }
+.portal-list > li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+}
+.portal-list > li + li { border-top: 1px solid var(--color-border); }
+.portal-list > li[hidden] { display: none; }
+.list-main { min-width: 0; flex: 1 1 120px; }
+.list-main p, .portal-course-title { overflow-wrap: anywhere; }
+.list-label { font-weight: 500; }
+.list-value {
+  color: var(--color-primary-soft);
+  font-size: 16px;
+  font-weight: 500;
+}
+.list-progress { flex: 0 1 34%; min-width: 70px; }
+.list-progress .linear-progress { height: 6px; }
+.list-trailing { display: grid; justify-items: end; gap: 4px; }
+.assignment-status { white-space: nowrap; }
+.assignment-status[data-state="pending"] { color: var(--color-primary-soft); }
+.assignment-status[data-state="submitted"] { color: #b4e0b8; }
+
+/* Student course details are static, with progress from the supplied sample. */
+.portal-course-meta {
+  display: grid;
+  gap: 4px;
+  margin-top: 16px;
+  padding: 12px 0;
+  border-top: 1px solid var(--color-border);
+}
+.portal-course-meta p { font-size: 14px; }
+.portal-course-meta p + p { color: var(--color-muted-text); }
+.portal-course-card .course-card-top { margin-bottom: 16px; }
+
+/* Timetable: one card per weekday, no horizontal page scrolling. */
+.week-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--dashboard-gap);
+  align-items: start;
+}
+.day-card { padding: 20px; }
+.day-card h2 { font-size: 18px; font-weight: 500; }
+.day-card .card-subtitle { margin-bottom: 14px; }
+.class-session {
+  display: grid;
+  gap: 4px;
+  padding: 12px;
+  background: var(--color-background);
+  border-radius: 16px;
+  overflow-wrap: anywhere;
+}
+.class-session + .class-session { margin-top: 10px; }
+.class-time { color: var(--color-primary-soft); font-size: 13px; font-weight: 500; }
+.class-name { font-size: 14px; font-weight: 500; }
+.class-room { color: var(--color-muted-text); font-size: 12px; }
+
+/* Assignment filtering and read-only student profile. */
+.filter-label { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--color-muted-text); font-size: 14px; }
+.filter-select {
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  color: var(--color-text);
+  background: var(--color-background);
+  font: inherit;
+}
+.profile-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: var(--dashboard-gap); align-items: start; }
+.profile-overview { display: grid; justify-items: start; gap: 12px; }
+.profile-large-avatar { width: 80px; height: 80px; font-size: 28px; }
+.profile-overview h2 { font-size: 24px; font-weight: 500; }
+.profile-record { margin: 0; display: grid; gap: 0; }
+.profile-record > div { padding: 13px 0; display: grid; gap: 4px; border-bottom: 1px solid var(--color-border); }
+.profile-record > div:last-child { border-bottom: 0; }
+.profile-record dt { color: var(--color-muted-text); font-size: 13px; }
+.profile-record dd { margin: 0; overflow-wrap: anywhere; }
+
+/* Teacher's dashboard provides clear links to the shared staff tools. */
+.portal-metrics--three, .teacher-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.teacher-tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--dashboard-gap); }
+.teacher-tool { display: grid; align-content: start; gap: 14px; }
+.teacher-tool:hover { border-color: var(--color-primary); }
+.teacher-tool h2 { font-size: 20px; font-weight: 500; }
+.teacher-tool .card-subtitle { max-width: 36ch; }

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="University overview: enrolment, attendance and upcoming events.">
+    <title>Overview — Yoneten</title>
+    <link rel="icon" href="assets/icons/graduation-cap.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/overview.css">
+    <link rel="stylesheet" href="css/tablet.css" media="(768px <= width < 1200px)">
+    <link rel="stylesheet" href="css/phone.css" media="(width < 768px)">
+    <script src="js/navigation.js" defer></script>
+    <script src="data/university-seed.js" defer></script>
+    <script src="js/university-store.js" defer></script>
+    <script src="js/admin-overview.js" defer></script>
+  </head>
+
+  <body class="school-overview">
+    <div class="yoneten-container">
+      <!-- Header: brand, navigation, account and actions -->
+      <header class="site-header">
+        <button class="icon-button sidebar-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation-panel">
+          <img src="assets/icons/menu.svg" alt="">
+        </button>
+        <a class="brand" href="overview.html">
+          <img class="brand-icon" src="assets/icons/graduation-cap.svg" alt="">
+          Yoneten
+        </a>
+
+        <div class="navigation-panel" id="navigation-panel">
+          <div class="sidebar-heading">
+            <span id="sidebar-title">Navigation</span>
+            <button class="icon-button sidebar-close" type="button" aria-label="Close navigation">
+              <img src="assets/icons/x.svg" alt="">
+            </button>
+          </div>
+          <nav class="main-navigation" aria-label="Main navigation">
+            <a class="navigation-link navigation-link--active" href="overview.html" aria-current="page"><span class="navigation-icon navigation-icon--overview" aria-hidden="true"></span>Overview</a>
+            <a class="navigation-link" href="students.html"><span class="navigation-icon navigation-icon--students" aria-hidden="true"></span>Students</a>
+            <a class="navigation-link" href="teachers.html"><span class="navigation-icon navigation-icon--teachers" aria-hidden="true"></span>Teachers</a>
+            <a class="navigation-link" href="attendance.html"><span class="navigation-icon navigation-icon--attendance" aria-hidden="true"></span>Attendance</a>
+            <a class="navigation-link" href="grades.html"><span class="navigation-icon navigation-icon--grades" aria-hidden="true"></span>Grades</a>
+            <a class="navigation-link" href="settings.html"><span class="navigation-icon navigation-icon--settings" aria-hidden="true"></span>Settings</a>
+          </nav>
+        </div>
+        <div class="sidebar-backdrop" aria-hidden="true"></div>
+
+        <div class="header-actions">
+
+          <!-- Global search remains unavailable in the static demo. -->
+          <button class="icon-button" type="button" aria-label="Search" aria-disabled="true" title="Search is not implemented in this demo">
+            <img src="assets/icons/search.svg" alt="">
+          </button>
+
+          <div class="user-profile">
+            <span class="user-avatar">MA</span>
+            <div class="user-details">
+              <p class="user-name">M. Ahmad</p>
+              <p class="user-role">Administrator</p>
+            </div>
+            <img class="small-icon" src="assets/icons/chevron-down.svg" alt="">
+          </div>
+
+          <a class="icon-button" href="index.html" aria-label="Log out" title="Return to sign in">
+            <img src="assets/icons/log-out.svg" alt="">
+          </a>
+        </div>
+      </header>
+
+      <main class="dashboard" aria-label="University overview">
+        <!-- 1. Course progress -->
+        <section class="dashboard-card course-progress">
+          <div class="card-header">
+            <div class="card-heading">
+              <h2>Course progress</h2>
+              <p class="card-subtitle">Sample syllabus coverage · enrolled counts</p>
+            </div>
+            <span class="card-icon"><img src="assets/icons/users.svg" alt=""></span>
+          </div>
+
+          <div class="course-grid">
+            <div class="course">
+              <p class="stat-label">32 students</p>
+              <p class="course-name" title="Mathematics">Mathematics</p>
+              <div class="progress-track" role="progressbar" aria-label="Mathematics syllabus covered" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-fill progress-fill--mathematics"></div>
+              </div>
+              <p class="progress-value">72%</p>
+            </div>
+
+            <div class="course">
+              <p class="stat-label">28 students</p>
+              <p class="course-name" title="Physics">Physics</p>
+              <div class="progress-track" role="progressbar" aria-label="Physics syllabus covered" aria-valuenow="58" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-fill progress-fill--physics"></div>
+              </div>
+              <p class="progress-value">58%</p>
+            </div>
+
+            <div class="course">
+              <p class="stat-label">26 students</p>
+              <p class="course-name" title="Chemistry">Chemistry</p>
+              <div class="progress-track" role="progressbar" aria-label="Chemistry syllabus covered" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-fill progress-fill--chemistry"></div>
+              </div>
+              <p class="progress-value">85%</p>
+            </div>
+
+            <div class="course">
+              <p class="stat-label">35 students</p>
+              <p class="course-name" title="English Literature">English Literature</p>
+              <div class="progress-track" role="progressbar" aria-label="English Literature syllabus covered" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-fill progress-fill--english"></div>
+              </div>
+              <p class="progress-value">40%</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Attendance calendar -->
+        <section class="dashboard-card attendance-calendar">
+          <div class="card-header">
+            <div class="card-heading">
+              <h2>Attendance calendar</h2>
+              <p class="card-subtitle">December 2026</p>
+            </div>
+          </div>
+
+          <div class="attendance-summary">
+            <div>
+              <p class="attendance-count">0</p>
+              <p class="stat-label">present</p>
+            </div>
+            <div>
+              <p class="attendance-count">0</p>
+              <p class="stat-label">absent</p>
+            </div>
+            <div>
+              <p class="attendance-count">0</p>
+              <p class="stat-label">leave</p>
+            </div>
+          </div>
+
+          <div class="calendar-grid">
+            <span class="calendar-day calendar-day--recorded">01</span>
+            <span class="calendar-day calendar-day--recorded">02</span>
+            <span class="calendar-day calendar-day--recorded">03</span>
+            <span class="calendar-day calendar-day--recorded">04</span>
+            <span class="calendar-day calendar-day--recorded">05</span>
+            <span class="calendar-day calendar-day--recorded">06</span>
+            <span class="calendar-day calendar-day--recorded">07</span>
+            <span class="calendar-day calendar-day--recorded">08</span>
+            <span class="calendar-day calendar-day--recorded">09</span>
+            <span class="calendar-day calendar-day--highlighted">10</span>
+            <span class="calendar-day calendar-day--recorded">11</span>
+            <span class="calendar-day calendar-day--recorded">12</span>
+            <span class="calendar-day calendar-day--recorded">13</span>
+            <span class="calendar-day calendar-day--recorded">14</span>
+            <span class="calendar-day calendar-day--recorded">15</span>
+            <span class="calendar-day calendar-day--recorded">16</span>
+            <span class="calendar-day calendar-day--recorded">17</span>
+            <span class="calendar-day calendar-day--recorded">18</span>
+            <span class="calendar-day calendar-day--recorded">19</span>
+            <span class="calendar-day calendar-day--recorded">20</span>
+            <span class="calendar-day calendar-day--recorded">21</span>
+            <span class="calendar-day">22</span>
+            <span class="calendar-day">23</span>
+            <span class="calendar-day">24</span>
+            <span class="calendar-day">25</span>
+            <span class="calendar-day">26</span>
+            <span class="calendar-day">27</span>
+            <span class="calendar-day">28</span>
+            <span class="calendar-day">29</span>
+            <span class="calendar-day">30</span>
+            <span class="calendar-day">31</span>
+            <span class="calendar-day">01</span>
+            <span class="calendar-day">02</span>
+            <span class="calendar-day">03</span>
+            <span class="calendar-day">04</span>
+          </div>
+        </section>
+
+        <!-- 3. Notice and total students -->
+        <div class="notice-column">
+          <section class="dashboard-card notice-card">
+            <div class="card-header">
+              <div class="card-heading">
+                <h2>Notice</h2>
+                <p class="card-subtitle">Sample university notice</p>
+              </div>
+              <span class="card-icon"><img src="assets/icons/megaphone.svg" alt=""></span>
+            </div>
+            <p class="notice-title">Winter break starts Dec 20</p>
+            <p class="notice-description">Final exams schedule has been shared with all classes.</p>
+            <button class="notice-button" type="button" aria-disabled="true" title="No full notice was supplied">
+              Read <img class="small-icon" src="assets/icons/arrow-right.svg" alt="">
+            </button>
+          </section>
+
+          <section class="dashboard-card student-total">
+            <h2>Enrolled students</h2>
+            <p class="student-count">—</p>
+          </section>
+        </div>
+
+        <!-- 4. Top performer -->
+        <section class="dashboard-card top-performer">
+          <h2>Top performer<br>sample snapshot</h2>
+          <img class="performer-chart" src="assets/charts/top-performer.svg" alt="Illustrative performance trend">
+          <p class="gpa-value">3.95<span class="gpa-maximum">/4</span></p>
+          <p class="performer-name">Fatima Noor · GPA</p>
+        </section>
+
+        <!-- 5. Performance chart -->
+        <section class="dashboard-card performance-card">
+          <div class="card-header">
+            <div class="card-heading">
+              <h2>Performance</h2>
+              <p class="card-subtitle">Illustrative sample scores vs attendance</p>
+            </div>
+          </div>
+          <div class="performance-chart">
+            <img class="chart-line" src="assets/charts/scores.svg" alt="Illustrative scores trend">
+            <img class="chart-line chart-line--attendance" src="assets/charts/attendance.svg" alt="Illustrative attendance trend">
+          </div>
+          <div class="chart-legend">
+            <span class="legend-item"><span class="legend-dot legend-dot--scores"></span>Scores</span>
+            <span class="legend-item"><span class="legend-dot legend-dot--attendance"></span>Attendance</span>
+          </div>
+        </section>
+
+        <!-- 6. Upcoming events -->
+        <section class="dashboard-card upcoming-events">
+          <div class="card-header">
+            <div class="card-heading">
+              <h2>Upcoming events</h2>
+              <p class="card-subtitle">Sample December events</p>
+            </div>
+            <span class="card-icon"><img src="assets/icons/calendar-days.svg" alt=""></span>
+          </div>
+
+          <ul class="event-list">
+            <li class="event">
+              <div class="event-time">
+                <p class="event-date">Mon, 9</p>
+                <p>09:00 am</p>
+              </div>
+              <div class="event-details">
+                <p class="event-title" title="Parent–Teacher Meeting">Parent–Teacher Meeting</p>
+                <p class="event-location">Main Hall</p>
+              </div>
+              <img class="small-icon" src="assets/icons/arrow-up-right.svg" alt="">
+            </li>
+
+            <li class="event">
+              <div class="event-time">
+                <p class="event-date">Wed, 11</p>
+                <p>11:30 am</p>
+              </div>
+              <div class="event-details">
+                <p class="event-title" title="Physics Mid-term">Physics Mid-term</p>
+                <p class="event-location">Room 204</p>
+              </div>
+              <img class="small-icon" src="assets/icons/arrow-up-right.svg" alt="">
+            </li>
+
+            <li class="event">
+              <div class="event-time">
+                <p class="event-date">Thu, 12</p>
+                <p>02:00 pm</p>
+              </div>
+              <div class="event-details">
+                <p class="event-title" title="Science Fair Setup">Science Fair Setup</p>
+                <p class="event-location">Lab Block</p>
+              </div>
+              <img class="small-icon" src="assets/icons/arrow-up-right.svg" alt="">
+            </li>
+
+            <li class="event">
+              <div class="event-time">
+                <p class="event-date">Fri, 13</p>
+                <p>10:00 am</p>
+              </div>
+              <div class="event-details">
+                <p class="event-title" title="Sports Day Trials">Sports Day Trials</p>
+                <p class="event-location">Ground</p>
+              </div>
+              <img class="small-icon" src="assets/icons/arrow-up-right.svg" alt="">
+            </li>
+          </ul>
+          <a class="view-students-link" href="students.html">View students →</a>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Choose your Yoneten portal.">
+    <title>Sign in — Yoneten</title>
+    <link rel="icon" href="assets/icons/graduation-cap.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/login.css">
+    <link rel="stylesheet" href="css/tablet.css" media="(768px <= width < 1200px)">
+    <link rel="stylesheet" href="css/phone.css" media="(width < 768px)">
+  </head>
+  <body class="login-page">
+    <main class="login-layout">
+      <!-- Welcome panel -->
+      <section class="login-intro" aria-labelledby="login-title">
+        <div class="brand login-brand">
+          <img class="brand-icon" src="assets/icons/graduation-cap.svg" alt="">
+          Yoneten
+        </div>
+        <div>
+          <h1 id="login-title">Welcome to Yoneten.</h1>
+          <p>University management and learning in one place.</p>
+        </div>
+        <p class="demo-note">Yoneten University</p>
+      </section>
+
+      <!-- Each role opens its own demo entry point. -->
+      <section class="login-roles" aria-labelledby="roles-title">
+        <h2 id="roles-title">Sign in</h2>
+        <p>Choose your role to continue.</p>
+
+        <div class="role-list">
+          <a class="role-link" href="student/index.html">
+            <span class="card-icon role-icon"><img src="assets/icons/graduation-cap.svg" alt=""></span>
+            <span>
+              <span class="role-name">Student</span>
+              <span class="role-description">Courses, timetable, assignments &amp; results</span>
+            </span>
+            <img class="role-arrow" src="assets/icons/arrow-right.svg" alt="">
+          </a>
+          <a class="role-link" href="teacher-login.html">
+            <span class="card-icon role-icon"><img src="assets/icons/courses.svg" alt=""></span>
+            <span>
+              <span class="role-name">Teacher</span>
+              <span class="role-description">Classes, attendance &amp; grades</span>
+            </span>
+            <img class="role-arrow" src="assets/icons/arrow-right.svg" alt="">
+          </a>
+          <a class="role-link" href="overview.html">
+            <span class="card-icon role-icon"><img src="assets/icons/settings.svg" alt=""></span>
+            <span>
+              <span class="role-name">Administrator</span>
+              <span class="role-description">University dashboard, students &amp; settings</span>
+            </span>
+            <img class="role-arrow" src="assets/icons/arrow-right.svg" alt="">
+          </a>
+        </div>
+
+        <p class="demo-note">Demo access — no password required.</p>
+      </section>
+    </main>
+  </body>
+</html>

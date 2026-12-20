@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Student portal — Overview.">
+    <title>Overview — Yoneten student</title>
+    <link rel="icon" href="../assets/icons/graduation-cap.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/pages.css">
+    <link rel="stylesheet" href="../css/student.css">
+    <link rel="stylesheet" href="../css/overview.css">
+    <link rel="stylesheet" href="../css/role-overview.css">
+    <link rel="stylesheet" href="../css/university.css">
+    <link rel="stylesheet" href="../css/tablet.css" media="(768px <= width < 1200px)">
+    <link rel="stylesheet" href="../css/phone.css" media="(width < 768px)">
+    <script src="../js/navigation.js" defer></script>
+    <script src="../data/university-seed.js" defer></script>
+    <script src="../js/university-store.js" defer></script>
+    <script src="../js/university-ui.js" defer></script>
+    <script src="../js/student-university.js" defer></script>
+  </head>
+  <body class="student-portal school-overview role-overview">
+    <div class="yoneten-container">
+      <!-- Shared student header and responsive navigation -->
+      <header class="site-header">
+        <button class="icon-button sidebar-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation-panel">
+          <img src="../assets/icons/menu.svg" alt="">
+        </button>
+        <a class="brand" href="index.html">
+          <img class="brand-icon" src="../assets/icons/graduation-cap.svg" alt="">
+          Yoneten
+        </a>
+        <div class="navigation-panel" id="navigation-panel">
+          <div class="sidebar-heading">
+            <span id="sidebar-title">Student portal</span>
+            <button class="icon-button sidebar-close" type="button" aria-label="Close navigation">
+              <img src="../assets/icons/x.svg" alt="">
+            </button>
+          </div>
+          <nav class="main-navigation" aria-label="Student navigation">
+            <a class="navigation-link navigation-link--active" href="index.html" aria-current="page"><span class="navigation-icon navigation-icon--overview" aria-hidden="true"></span>Overview</a>
+            <a class="navigation-link" href="courses.html"><span class="navigation-icon navigation-icon--courses" aria-hidden="true"></span>Courses</a>
+            <a class="navigation-link" href="timetable.html"><span class="navigation-icon navigation-icon--timetable" aria-hidden="true"></span>Timetable</a>
+            <a class="navigation-link" href="assignments.html"><span class="navigation-icon navigation-icon--assignments" aria-hidden="true"></span>Assignments</a>
+            <a class="navigation-link" href="results.html"><span class="navigation-icon navigation-icon--results" aria-hidden="true"></span>Results</a>
+            <a class="navigation-link" href="profile.html"><span class="navigation-icon navigation-icon--profile" aria-hidden="true"></span>Profile</a>
+          </nav>
+        </div>
+        <div class="sidebar-backdrop" aria-hidden="true"></div>
+        <div class="header-actions">
+          <a class="user-profile" href="profile.html" aria-label="Open student profile">
+            <span class="user-avatar">AK</span>
+            <div class="user-details">
+              <p class="user-name">Ayesha Khan</p>
+              <p class="user-role">Student</p>
+            </div>
+          </a>
+          <a class="icon-button" href="../index.html" aria-label="Log out" title="Return to sign in">
+            <img src="../assets/icons/log-out.svg" alt="">
+          </a>
+        </div>
+      </header>
+
+      <main class="dashboard" aria-label="Student overview">
+        <!-- Same two-row Overview grid as the administrator portal. -->
+        <section class="dashboard-card role-card course-progress">
+          <div class="card-header">
+            <div class="card-heading">
+              <h2>Course progress</h2>
+              <p class="card-subtitle" id="personal-overview-course-count">Current course enrollments</p>
+            </div>
+            <span class="card-icon"><img src="../assets/icons/courses.svg" alt=""></span>
+          </div>
+          <div class="course-grid" id="personal-overview-progress"></div>
+          <a class="role-link" href="courses.html">View courses <img src="../assets/icons/arrow-right.svg" alt=""></a>
+        </section>
+        <section class="dashboard-card role-card role-middle">
+          <div class="card-header"><div class="card-heading"><h2>Lecture schedule</h2><p id="personal-overview-lecture-label" class="card-subtitle">Assigned lectures</p></div><span class="card-icon"><img src="../assets/icons/calendar-days.svg" alt=""></span></div>
+          <ul id="personal-overview-lectures" class="role-list"></ul>
+          <a class="role-link" href="timetable.html">Full timetable <img src="../assets/icons/arrow-right.svg" alt=""></a>
+        </section>
+        <div class="notice-column">
+          <section class="dashboard-card role-card notice-card">
+          <div class="card-header">
+            <div class="card-heading">
+              <h2>Next class</h2>
+              <p class="card-subtitle">Assigned lectures</p>
+            </div>
+            <span class="card-icon"><img src="../assets/icons/megaphone.svg" alt=""></span>
+          </div>
+            <p class="notice-title" id="personal-next-title">Next assigned lecture</p>
+            <p class="notice-description" id="personal-next-description">Choose the timetable.</p>
+          <a class="role-link" href="timetable.html">View course schedule <img src="../assets/icons/arrow-right.svg" alt=""></a>
+          </section>
+          <section class="dashboard-card student-total">
+            <div>
+              <h2>Pending work</h2>
+              <p class="stat-label">1 of 4 submitted</p>
+            </div>
+            <p class="student-count">3</p>
+          </section>
+        </div>
+        <section class="dashboard-card role-card top-performer" aria-label="My attendance">
+          <div class="card-heading">
+            <h2>My attendance</h2>
+            <p class="card-subtitle">Recorded attendance</p>
+          </div>
+          <div class="role-gauge" id="personal-overview-gauge" role="img" aria-label="96 percent recorded attendance">
+            <div class="gauge-ring" style="--gauge-value: 96%">
+              <div class="gauge-center">
+                <p class="gauge-number">96</p>
+                <p class="gauge-unit">%</p>
+              </div>
+            </div>
+          </div>
+          <p class="gauge-caption" id="personal-attendance-caption">Original sample attendance baseline</p>
+          <a class="role-link" href="results.html">View attendance <img src="../assets/icons/arrow-right.svg" alt=""></a>
+        </section>
+        <section class="dashboard-card role-card performance-card">
+          <div class="card-header">
+            <div class="card-heading">
+              <h2>Academic results</h2>
+              <p class="card-subtitle">Average score 87.4% · GPA 3.80/4</p>
+            </div>
+            <span class="card-icon"><img src="../assets/icons/grades.svg" alt=""></span>
+          </div>
+          <ul class="role-comparison">
+            <li class="comparison-row">
+              <span class="comparison-name">Mathematics</span>
+              <progress class="comparison-track" value="88" max="100" aria-label="Mathematics: 88%">88%</progress>
+              <span class="comparison-value">88%</span>
+            </li>
+            <li class="comparison-row">
+              <span class="comparison-name">Physics</span>
+              <progress class="comparison-track" value="79" max="100" aria-label="Physics: 79%">79%</progress>
+              <span class="comparison-value">79%</span>
+            </li>
+            <li class="comparison-row">
+              <span class="comparison-name">Chemistry</span>
+              <progress class="comparison-track" value="91" max="100" aria-label="Chemistry: 91%">91%</progress>
+              <span class="comparison-value">91%</span>
+            </li>
+            <li class="comparison-row">
+              <span class="comparison-name">English Literature</span>
+              <progress class="comparison-track" value="84" max="100" aria-label="English Literature: 84%">84%</progress>
+              <span class="comparison-value">84%</span>
+            </li>
+            <li class="comparison-row">
+              <span class="comparison-name">Computer Science</span>
+              <progress class="comparison-track" value="95" max="100" aria-label="Computer Science: 95%">95%</progress>
+              <span class="comparison-value">95%</span>
+            </li>
+          </ul>
+          <a class="role-link" href="results.html">View results <img src="../assets/icons/arrow-right.svg" alt=""></a>
+        </section>
+        <section class="dashboard-card role-card upcoming-events">
+          <div class="card-header">
+            <div class="card-heading">
+              <h2>Assignments</h2>
+              <p class="card-subtitle">3 pending · sample due dates</p>
+            </div>
+            <span class="card-icon"><img src="../assets/icons/assignments.svg" alt=""></span>
+          </div>
+          <ul class="role-list">
+            <li class="role-list-item">
+              <div>
+                <p class="role-list-title">Algebra worksheet 7</p>
+                <p class="role-list-detail">Mathematics</p>
+              </div>
+              <div class="role-list-value">Due today</div>
+            </li>
+            <li class="role-list-item">
+              <div>
+                <p class="role-list-title">Lab report: Motion</p>
+                <p class="role-list-detail">Physics</p>
+              </div>
+              <div class="role-list-value">Due Dec 12</div>
+            </li>
+            <li class="role-list-item">
+              <div>
+                <p class="role-list-title">Essay: Hamlet Act II</p>
+                <p class="role-list-detail">English Literature</p>
+              </div>
+              <div class="role-list-value">Due Dec 14</div>
+            </li>
+            <li class="role-list-item">
+              <div>
+                <p class="role-list-title">Periodic table quiz</p>
+                <p class="role-list-detail">Chemistry</p>
+              </div>
+              <div class="role-list-value"><span class="status-badge assignment-status" data-state="submitted">Submitted</span></div>
+            </li>
+          </ul>
+          <a class="role-link" href="assignments.html">View all assignments <img src="../assets/icons/arrow-right.svg" alt=""></a>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

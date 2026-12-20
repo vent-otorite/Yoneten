@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Student portal — Courses.">
+    <title>Courses — Yoneten student</title>
+    <link rel="icon" href="../assets/icons/graduation-cap.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/pages.css">
+    <link rel="stylesheet" href="../css/student.css">
+    <link rel="stylesheet" href="../css/university.css">
+    <link rel="stylesheet" href="../css/tablet.css" media="(768px <= width < 1200px)">
+    <link rel="stylesheet" href="../css/phone.css" media="(width < 768px)">
+    <script src="../js/navigation.js" defer></script>
+    <script src="../data/university-seed.js" defer></script>
+    <script src="../js/university-store.js" defer></script>
+    <script src="../js/university-ui.js" defer></script>
+    <script src="../js/student-university.js" defer></script>
+  </head>
+  <body class="student-portal">
+    <div class="yoneten-container">
+      <!-- Shared student header and responsive navigation -->
+      <header class="site-header">
+        <button class="icon-button sidebar-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation-panel">
+          <img src="../assets/icons/menu.svg" alt="">
+        </button>
+        <a class="brand" href="index.html">
+          <img class="brand-icon" src="../assets/icons/graduation-cap.svg" alt="">
+          Yoneten
+        </a>
+        <div class="navigation-panel" id="navigation-panel">
+          <div class="sidebar-heading">
+            <span id="sidebar-title">Student portal</span>
+            <button class="icon-button sidebar-close" type="button" aria-label="Close navigation">
+              <img src="../assets/icons/x.svg" alt="">
+            </button>
+          </div>
+          <nav class="main-navigation" aria-label="Student navigation">
+            <a class="navigation-link" href="index.html"><span class="navigation-icon navigation-icon--overview" aria-hidden="true"></span>Overview</a>
+            <a class="navigation-link navigation-link--active" href="courses.html" aria-current="page"><span class="navigation-icon navigation-icon--courses" aria-hidden="true"></span>Courses</a>
+            <a class="navigation-link" href="timetable.html"><span class="navigation-icon navigation-icon--timetable" aria-hidden="true"></span>Timetable</a>
+            <a class="navigation-link" href="assignments.html"><span class="navigation-icon navigation-icon--assignments" aria-hidden="true"></span>Assignments</a>
+            <a class="navigation-link" href="results.html"><span class="navigation-icon navigation-icon--results" aria-hidden="true"></span>Results</a>
+            <a class="navigation-link" href="profile.html"><span class="navigation-icon navigation-icon--profile" aria-hidden="true"></span>Profile</a>
+          </nav>
+        </div>
+        <div class="sidebar-backdrop" aria-hidden="true"></div>
+        <div class="header-actions">
+          <a class="user-profile" href="profile.html" aria-label="Open student profile">
+            <span class="user-avatar">AK</span>
+            <div class="user-details">
+              <p class="user-name">Ayesha Khan</p>
+              <p class="user-role">Student</p>
+            </div>
+          </a>
+          <a class="icon-button" href="../index.html" aria-label="Log out" title="Return to sign in">
+            <img src="../assets/icons/log-out.svg" alt="">
+          </a>
+        </div>
+      </header>
+
+      <main class="page-content" aria-labelledby="page-title">
+        <header class="page-heading"><div><h1 id="page-title">My courses</h1><p id="personal-course-count" class="page-subtitle">Current course enrollments</p></div></header>
+        <section id="personal-courses" class="course-list" aria-label="Current course enrollments"></section>
+      </main>
+    </div>
+  </body>
+</html>

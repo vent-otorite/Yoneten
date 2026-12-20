@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Student portal — Assignments.">
+    <title>Assignments — Yoneten student</title>
+    <link rel="icon" href="../assets/icons/graduation-cap.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/pages.css">
+    <link rel="stylesheet" href="../css/student.css">
+    <link rel="stylesheet" href="../css/tablet.css" media="(768px <= width < 1200px)">
+    <link rel="stylesheet" href="../css/phone.css" media="(width < 768px)">
+    <script src="../js/navigation.js" defer></script>
+    <script src="../js/assignments.js" defer></script>
+  </head>
+  <body class="student-portal">
+    <div class="yoneten-container">
+      <!-- Shared student header and responsive navigation -->
+      <header class="site-header">
+        <button class="icon-button sidebar-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation-panel">
+          <img src="../assets/icons/menu.svg" alt="">
+        </button>
+        <a class="brand" href="index.html">
+          <img class="brand-icon" src="../assets/icons/graduation-cap.svg" alt="">
+          Yoneten
+        </a>
+        <div class="navigation-panel" id="navigation-panel">
+          <div class="sidebar-heading">
+            <span id="sidebar-title">Student portal</span>
+            <button class="icon-button sidebar-close" type="button" aria-label="Close navigation">
+              <img src="../assets/icons/x.svg" alt="">
+            </button>
+          </div>
+          <nav class="main-navigation" aria-label="Student navigation">
+            <a class="navigation-link" href="index.html"><span class="navigation-icon navigation-icon--overview" aria-hidden="true"></span>Overview</a>
+            <a class="navigation-link" href="courses.html"><span class="navigation-icon navigation-icon--courses" aria-hidden="true"></span>Courses</a>
+            <a class="navigation-link" href="timetable.html"><span class="navigation-icon navigation-icon--timetable" aria-hidden="true"></span>Timetable</a>
+            <a class="navigation-link navigation-link--active" href="assignments.html" aria-current="page"><span class="navigation-icon navigation-icon--assignments" aria-hidden="true"></span>Assignments</a>
+            <a class="navigation-link" href="results.html"><span class="navigation-icon navigation-icon--results" aria-hidden="true"></span>Results</a>
+            <a class="navigation-link" href="profile.html"><span class="navigation-icon navigation-icon--profile" aria-hidden="true"></span>Profile</a>
+          </nav>
+        </div>
+        <div class="sidebar-backdrop" aria-hidden="true"></div>
+        <div class="header-actions">
+          <a class="user-profile" href="profile.html" aria-label="Open student profile">
+            <span class="user-avatar">AK</span>
+            <div class="user-details">
+              <p class="user-name">Ayesha Khan</p>
+              <p class="user-role">Student</p>
+            </div>
+          </a>
+          <a class="icon-button" href="../index.html" aria-label="Log out" title="Return to sign in">
+            <img src="../assets/icons/log-out.svg" alt="">
+          </a>
+        </div>
+      </header>
+
+      <main class="page-content" aria-labelledby="page-title">
+        <header class="page-heading">
+          <div>
+            <h1 id="page-title">Assignments</h1>
+            <p class="page-subtitle">Recorded tasks and submission statuses from the sample term</p>
+          </div>
+        </header>
+
+        <section class="portal-metrics portal-metrics--three" aria-label="Summary">
+          <article class="dashboard-card page-card metric-card">
+            <p class="card-subtitle"><img class="small-icon" src="../assets/icons/assignments.svg" alt="">Total assignments</p>
+            <p class="metric-number">4</p>
+            <p class="metric-caption">Sample task list</p>
+          </article>
+          <article class="dashboard-card page-card metric-card">
+            <p class="card-subtitle"><img class="small-icon" src="../assets/icons/calendar-days.svg" alt="">Pending</p>
+            <p class="metric-number">3</p>
+            <p class="metric-caption">Not submitted</p>
+          </article>
+          <article class="dashboard-card page-card metric-card">
+            <p class="card-subtitle"><img class="small-icon" src="../assets/icons/grades.svg" alt="">Submitted</p>
+            <p class="metric-number">1</p>
+            <p class="metric-caption">Recorded as submitted</p>
+          </article>
+        </section>
+
+        <section class="dashboard-card page-card" aria-labelledby="assignments-heading">
+          <div class="panel-heading">
+            <div>
+              <h2 id="assignments-heading">All assignments</h2>
+              <p id="assignment-count" class="detail-text" role="status">4 assignments</p>
+            </div>
+            <label class="filter-label">Show
+              <select id="assignment-filter" class="filter-select" disabled>
+                <option value="all">All</option>
+                <option value="pending">Pending</option>
+                <option value="submitted">Submitted</option>
+              </select>
+            </label>
+          </div>
+          <ul class="portal-list">
+              <li data-assignment-state="pending">
+                <div class="list-main">
+                  <p class="list-label">Algebra worksheet 7</p>
+                  <p class="detail-text">Mathematics</p>
+                </div>
+                <div class="list-trailing">
+                  <span class="status-badge assignment-status" data-state="pending">Pending</span>
+                  <span class="detail-text">Due today (sample)</span>
+                </div>
+              </li>
+              <li data-assignment-state="pending">
+                <div class="list-main">
+                  <p class="list-label">Lab report: Motion</p>
+                  <p class="detail-text">Physics</p>
+                </div>
+                <div class="list-trailing">
+                  <span class="status-badge assignment-status" data-state="pending">Pending</span>
+                  <span class="detail-text">Due Dec 12 (sample)</span>
+                </div>
+              </li>
+              <li data-assignment-state="pending">
+                <div class="list-main">
+                  <p class="list-label">Essay: Hamlet Act II</p>
+                  <p class="detail-text">English Literature</p>
+                </div>
+                <div class="list-trailing">
+                  <span class="status-badge assignment-status" data-state="pending">Pending</span>
+                  <span class="detail-text">Due Dec 14 (sample)</span>
+                </div>
+              </li>
+              <li data-assignment-state="submitted">
+                <div class="list-main">
+                  <p class="list-label">Periodic table quiz</p>
+                  <p class="detail-text">Chemistry</p>
+                </div>
+                <div class="list-trailing">
+                  <span class="status-badge assignment-status" data-state="submitted">Submitted</span>
+                  <span class="detail-text">Submitted</span>
+                </div>
+              </li>
+          </ul>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
