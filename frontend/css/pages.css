@@ -1,0 +1,425 @@
+/* Shared components for Students, Courses, Attendance, Grades and Settings.
+   Colors and typography are inherited from styles.css.
+   Device-specific adjustments are in phone.css and tablet.css. */
+
+/* 1. Page headings and common controls */
+.page-content {
+  min-width: 0;
+  display: grid;
+  gap: var(--dashboard-gap);
+  align-content: start;
+}
+.page-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px;
+}
+.page-heading h1 {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+.page-subtitle {
+  margin-top: 4px;
+  color: var(--color-muted-text);
+}
+.page-card {
+  border-radius: 24px;
+}
+.primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 20px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: 14px;
+  font-weight: 500;
+}
+.primary-button:disabled {
+  opacity: .65;
+  cursor: not-allowed;
+}
+.detail-text {
+  font-size: 12px;
+  color: var(--color-muted-text);
+  overflow-wrap: anywhere;
+}
+.status-badge, .grade-badge {
+  display: inline-block;
+  flex-shrink: 0;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--color-secondary);
+  color: var(--color-muted-text);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.status-badge[data-status="Active"], .status-badge[data-status="Present"] {
+  color: var(--color-primary-soft);
+  background: color-mix(in oklch, var(--color-primary) 20%, var(--color-card));
+}
+.status-badge[data-status="On leave"], .status-badge[data-status="Late"] {
+  color: #e8c47a;
+  background: #493d2b;
+}
+.status-badge[data-status="Absent"] {
+  color: #ff9d9d;
+  background: #4c292f;
+}
+.linear-progress {
+  display: block;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  background: var(--color-secondary);
+  color: var(--color-primary);
+  accent-color: var(--color-primary);
+}
+.linear-progress::-webkit-progress-bar {
+  background: var(--color-secondary);
+  border-radius: var(--radius-pill);
+}
+.linear-progress::-webkit-progress-value {
+  background: var(--color-primary);
+  border-radius: var(--radius-pill);
+}
+.linear-progress::-moz-progress-bar {
+  background: var(--color-primary);
+  border-radius: var(--radius-pill);
+}
+
+/* 2. Students: searchable roster with a contained scroll region */
+.student-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 384px;
+  margin-bottom: 20px;
+  padding: 10px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+}
+.student-search:focus-within {
+  border-color: var(--color-primary);
+}
+.student-search img {
+  width: 16px;
+  height: 16px;
+}
+.student-search input {
+  min-width: 0;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+}
+.student-search input::placeholder {
+  color: var(--color-muted-text);
+}
+.table-scroll, .chart-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.student-table {
+  width: 100%;
+  min-width: 700px;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+}
+.student-table th {
+  padding: 0 12px 12px 0;
+  color: var(--color-muted-text);
+  font-weight: 400;
+}
+.student-table td {
+  padding: 12px 12px 12px 0;
+  border-top: 1px solid var(--color-border);
+}
+.student-table tr:hover td {
+  background: color-mix(in oklch, var(--color-hover) 40%, transparent);
+}
+.student-identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.student-avatar {
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-primary-soft);
+  color: var(--color-on-primary);
+  font-size: 12px;
+  font-weight: 600;
+}
+.attendance-meter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.attendance-meter .linear-progress {
+  width: 80px;
+  height: 6px;
+}
+.empty-state {
+  padding: 32px 0;
+  text-align: center;
+  color: var(--color-muted-text);
+}
+
+/* 3. Courses: equal-height cards and progress bars */
+.course-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--dashboard-gap);
+}
+.course-card {
+  display: flex;
+  flex-direction: column;
+  transition: border-color 150ms;
+}
+.course-card:hover {
+  border-color: var(--color-primary);
+}
+.course-card-top, .course-card-stats {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.course-card-top {
+  margin-bottom: 24px;
+}
+.course-card h2 {
+  font-size: 20px;
+  font-weight: 500;
+}
+.course-card-progress {
+  margin-top: auto;
+  padding-top: 24px;
+}
+.course-card-stats {
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+/* 4. Attendance: summary and per-student controls */
+.attendance-totals {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--dashboard-gap);
+}
+.summary-number {
+  font-size: 36px;
+  line-height: 1.2;
+  font-weight: 500;
+}
+.attendance-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+}
+.attendance-row + .attendance-row {
+  border-top: 1px solid var(--color-border);
+}
+.attendance-person {
+  min-width: 0;
+}
+.attendance-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.attendance-options {
+  display: flex;
+  max-width: 100%;
+  padding: 4px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+}
+.attendance-options button {
+  flex: 1;
+  min-height: 36px;
+  padding: 4px 12px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  color: var(--color-muted-text);
+  font-size: 12px;
+}
+.attendance-options button:hover {
+  color: var(--color-text);
+}
+.attendance-options button[aria-pressed="true"] {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+/* 5. Grades: bar chart and ranking */
+.grades-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: var(--dashboard-gap);
+  align-items: stretch;
+}
+.gpa-chart {
+  display: flex;
+  align-items: end;
+  gap: 12px;
+  height: 256px;
+  min-width: 480px;
+}
+.gpa-column {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+.gpa-bar {
+  width: 100%;
+  height: var(--gpa-height);
+  border-radius: 12px;
+  background: var(--color-primary-soft);
+}
+.gpa-column--top .gpa-bar {
+  background: var(--color-primary);
+}
+.gpa-chart-name {
+  width: 100%;
+  text-align: center;
+  color: var(--color-muted-text);
+  white-space: nowrap;
+}
+.ranking-list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ranking-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ranking-number {
+  flex: 0 0 24px;
+  color: var(--color-muted-text);
+}
+.ranking-name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.grade-badge {
+  color: var(--color-text);
+  font-size: 14px;
+  padding-block: 2px;
+}
+
+/* 6. Settings: profile fields and accessible native switches */
+.settings-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--dashboard-gap);
+}
+.profile-fields {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+}
+.profile-fields label {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  color: var(--color-muted-text);
+  font-size: 14px;
+}
+.profile-fields input {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background: var(--color-background);
+  color: var(--color-text);
+  font: inherit;
+}
+.profile-fields input:focus {
+  border-color: var(--color-primary);
+}
+.notification-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  padding: 12px 0;
+  cursor: pointer;
+}
+.notification-row + .notification-row {
+  border-top: 1px solid var(--color-border);
+}
+.notification-switch {
+  appearance: none;
+  position: relative;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 24px;
+  margin: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-secondary);
+  cursor: pointer;
+}
+.notification-switch::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--color-text);
+  transition: transform 150ms;
+}
+.notification-switch:checked {
+  background: var(--color-primary);
+}
+.notification-switch:checked::before {
+  transform: translateX(20px);
+}
+@media (prefers-reduced-motion: reduce) { .notification-switch::before, .course-card { transition: none; } }
+
+/* Show a scroll hint on smaller screens. */
+.scroll-hint {
+  display: none;
+  color: var(--color-muted-text);
+  font-size: 12px;
+  margin-bottom: 10px;
+}

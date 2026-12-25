@@ -1,0 +1,77 @@
+{
+  "Mon": [
+    {
+      "time": "08:00",
+      "course": "English Literature",
+      "room": "Room 204"
+    },
+    {
+      "time": "10:00",
+      "course": "Mathematics",
+      "room": "Room 101"
+    },
+    {
+      "time": "12:00",
+      "course": "Chemistry",
+      "room": "Lab 1"
+    }
+  ],
+  "Tue": [
+    {
+      "time": "08:00",
+      "course": "English Literature",
+      "room": "Room 204"
+    },
+    {
+      "time": "10:00",
+      "course": "Physics",
+      "room": "Lab 2"
+    }
+  ],
+  "Wed": [
+    {
+      "time": "08:00",
+      "course": "English Literature",
+      "room": "Room 204"
+    },
+    {
+      "time": "10:00",
+      "course": "Mathematics",
+      "room": "Room 101"
+    },
+    {
+      "time": "11:00",
+      "course": "Computer Science",
+      "room": "Lab 3"
+    }
+  ],
+  "Thu": [
+    {
+      "time": "08:00",
+      "course": "English Literature",
+      "room": "Room 204"
+    },
+    {
+      "time": "10:00",
+      "course": "Mathematics",
+      "room": "Room 101"
+    },
+    {
+      "time": "12:00",
+      "course": "Physics",
+      "room": "Lab 2"
+    }
+  ],
+  "Fri": [
+    {
+      "time": "09:00",
+      "course": "Chemistry",
+      "room": "Lab 1"
+    },
+    {
+      "time": "11:00",
+      "course": "Computer Science",
+      "room": "Lab 3"
+    }
+  ]
+}

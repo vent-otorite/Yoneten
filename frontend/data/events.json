@@ -1,0 +1,26 @@
+[
+  {
+    "day": "Mon, 9",
+    "time": "09:00 am",
+    "title": "Parent–Teacher Meeting",
+    "place": "Main Hall"
+  },
+  {
+    "day": "Wed, 11",
+    "time": "11:30 am",
+    "title": "Physics Mid-term",
+    "place": "Room 204"
+  },
+  {
+    "day": "Thu, 12",
+    "time": "02:00 pm",
+    "title": "Science Fair Setup",
+    "place": "Lab Block"
+  },
+  {
+    "day": "Fri, 13",
+    "time": "10:00 am",
+    "title": "Sports Day Trials",
+    "place": "Ground"
+  }
+]

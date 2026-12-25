@@ -1,0 +1,72 @@
+/* Role selection screen. No credentials are collected in this static demo. */
+.login-page {
+  display: grid;
+  place-items: center;
+  padding: 32px;
+  background: radial-gradient(ellipse at 14% 20%, oklch(31% .055 305), transparent 45%),
+              var(--color-background);
+}
+
+.login-layout {
+  width: min(100%, 960px);
+  display: grid;
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
+.login-intro, .login-roles {
+  min-width: 0;
+  padding: clamp(24px, 4vw, 48px);
+  border: 1px solid var(--color-border);
+  border-radius: 32px;
+  background: var(--color-card);
+}
+
+.login-intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 48px;
+  background: linear-gradient(150deg, oklch(30% .05 305), var(--color-card) 70%);
+}
+.login-brand { color: var(--color-primary-soft); }
+.login-brand .brand-icon { width: 34px; height: 34px; }
+.login-intro h1 {
+  max-width: 350px;
+  margin: 0 0 16px;
+  font-size: clamp(32px, 5vw, 54px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -.04em;
+}
+.login-intro p { color: var(--color-muted-text); }
+.login-roles h2 { font-size: 24px; line-height: 1.2; font-weight: 500; }
+.login-roles > p { color: var(--color-muted-text); margin-top: 8px; font-size: 14px; }
+.role-list { display: grid; gap: 10px; margin: 22px 0; }
+
+.role-link {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  padding: 16px;
+  min-height: 86px;
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  background: var(--color-background);
+  transition: background 150ms, border-color 150ms;
+}
+.role-link:hover, .role-link:focus-visible {
+  border-color: var(--color-primary);
+  background: color-mix(in oklch, var(--color-primary) 8%, var(--color-background));
+}
+.role-icon { background: color-mix(in oklch, var(--color-primary) 25%, var(--color-card)); }
+.role-name { display: block; font-size: 17px; font-weight: 500; }
+.role-description { display: block; font-size: 13px; color: var(--color-muted-text); }
+.role-arrow { width: 18px; height: 18px; }
+.demo-note { font-size: 13px; color: var(--color-muted-text); }
+
+@media (prefers-reduced-motion: reduce) {
+  .role-link { transition: none; }
+}

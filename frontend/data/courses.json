@@ -1,0 +1,50 @@
+[
+  {
+    "code": "MTH-201",
+    "name": "Mathematics",
+    "teacher": "Mr. Imran",
+    "students": 32,
+    "progress": 72,
+    "schedule": "Mon · Wed · Fri"
+  },
+  {
+    "code": "PHY-210",
+    "name": "Physics",
+    "teacher": "Ms. Hina",
+    "students": 28,
+    "progress": 58,
+    "schedule": "Tue · Thu"
+  },
+  {
+    "code": "CHM-105",
+    "name": "Chemistry",
+    "teacher": "Dr. Kamran",
+    "students": 26,
+    "progress": 85,
+    "schedule": "Mon · Thu"
+  },
+  {
+    "code": "ENG-120",
+    "name": "English Literature",
+    "teacher": "Ms. Sadia",
+    "students": 35,
+    "progress": 40,
+    "schedule": "Daily"
+  },
+  {
+    "code": "CS-150",
+    "name": "Computer Science",
+    "teacher": "Mr. Faisal",
+    "students": 30,
+    "progress": 64,
+    "schedule": "Wed · Fri"
+  },
+  {
+    "code": "BIO-130",
+    "name": "Biology",
+    "teacher": "Ms. Rabia",
+    "students": 24,
+    "progress": 51,
+    "schedule": "Tue · Fri"
+  }
+]

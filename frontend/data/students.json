@@ -1,0 +1,74 @@
+[
+  {
+    "id": "S-1001",
+    "name": "Ayesha Khan",
+    "grade": "Grade 10-A",
+    "email": "ayesha.k@school.edu",
+    "attendance": 96,
+    "gpa": 3.8,
+    "status": "Active"
+  },
+  {
+    "id": "S-1002",
+    "name": "Bilal Ahmed",
+    "grade": "Grade 10-A",
+    "email": "bilal.a@school.edu",
+    "attendance": 88,
+    "gpa": 3.2,
+    "status": "Active"
+  },
+  {
+    "id": "S-1003",
+    "name": "Sara Malik",
+    "grade": "Grade 11-B",
+    "email": "sara.m@school.edu",
+    "attendance": 92,
+    "gpa": 3.6,
+    "status": "Active"
+  },
+  {
+    "id": "S-1004",
+    "name": "Hamza Ali",
+    "grade": "Grade 9-C",
+    "email": "hamza.a@school.edu",
+    "attendance": 74,
+    "gpa": 2.7,
+    "status": "On leave"
+  },
+  {
+    "id": "S-1005",
+    "name": "Fatima Noor",
+    "grade": "Grade 12-A",
+    "email": "fatima.n@school.edu",
+    "attendance": 99,
+    "gpa": 3.95,
+    "status": "Active"
+  },
+  {
+    "id": "S-1006",
+    "name": "Usman Tariq",
+    "grade": "Grade 11-B",
+    "email": "usman.t@school.edu",
+    "attendance": 81,
+    "gpa": 3,
+    "status": "Active"
+  },
+  {
+    "id": "S-1007",
+    "name": "Zainab Raza",
+    "grade": "Grade 12-A",
+    "email": "zainab.r@school.edu",
+    "attendance": 94,
+    "gpa": 3.7,
+    "status": "Graduated"
+  },
+  {
+    "id": "S-1008",
+    "name": "Omar Siddiqui",
+    "grade": "Grade 9-C",
+    "email": "omar.s@school.edu",
+    "attendance": 85,
+    "gpa": 3.1,
+    "status": "Active"
+  }
+]

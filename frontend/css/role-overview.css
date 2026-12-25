@@ -1,0 +1,209 @@
+/* Role dashboards use the exact shared Overview shell and card styles.
+   This file only defines the different, data-specific visualizations. */
+
+.role-overview .role-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.role-overview .role-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  margin-top: 10px;
+  color: var(--color-primary-soft);
+  font-size: 13px;
+  line-height: 18px;
+}
+.role-overview .role-link:hover { text-decoration: underline; }
+.role-overview .role-link img { width: 14px; height: 14px; }
+
+/* Vertical course progress bars reuse the administrator chart's tracks. */
+.role-overview .course-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.role-overview.teacher-overview .course-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.role-overview .course-name {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.role-overview .course .stat-label { overflow-wrap: anywhere; }
+.role-overview .role-course-fill { height: var(--course-progress); }
+.role-overview .role-course-fill--highest { background: var(--color-primary); }
+
+/* Weekly timetable: select a day, then see the actual classes and rooms. */
+.week-selector {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+  margin-bottom: 8px;
+}
+.week-day {
+  min-width: 0;
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+  padding: 7px 2px;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background: var(--color-background);
+  font-size: 12px;
+  line-height: 16px;
+}
+.week-day strong { font-size: 16px; font-weight: 500; }
+.week-day[aria-pressed="true"] {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  border-color: var(--color-primary);
+}
+.week-day:not(:disabled):hover { border-color: var(--color-primary-soft); }
+.week-day:disabled { cursor: default; }
+.schedule-panels { flex: 1; display: grid; align-content: start; }
+.schedule-day-panel[hidden] { display: none; }
+.schedule-day-panel { display: grid; align-content: start; }
+.schedule-item {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  padding: 5px 0;
+}
+.schedule-item + .schedule-item { border-top: 1px solid var(--color-border); }
+.schedule-time { color: var(--color-primary-soft); font-size: 13px; line-height: 18px; font-variant-numeric: tabular-nums; }
+.schedule-name { font-size: 14px; line-height: 18px; overflow-wrap: anywhere; }
+.schedule-room { font-size: 12px; line-height: 15px; color: var(--color-muted-text); }
+
+/* Ring display for a single recorded percentage or GPA. */
+.role-gauge {
+  margin: auto;
+  padding: 8px 0;
+  flex: 1 1 auto;
+  display: grid;
+  place-items: center;
+  min-height: 108px;
+  width: 100%;
+}
+.gauge-ring {
+  display: grid;
+  place-items: center;
+  width: min(100%, 150px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: conic-gradient(var(--color-primary) 0 var(--gauge-value), var(--color-border) var(--gauge-value) 100%);
+}
+.gauge-center {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  width: 78%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--color-secondary);
+  line-height: 1.05;
+}
+.gauge-number { font-size: clamp(25px, 3.7vw, 38px); font-weight: 500; }
+.gauge-unit { font-size: 12px; color: var(--color-muted-text); margin-top: 3px; }
+.gauge-caption { font-size: 13px; color: var(--color-muted-text); }
+.role-overview .top-performer .role-link { margin-top: 5px; }
+
+/* Honest snapshot comparison instead of an invented time-series line. */
+.role-comparison {
+  flex: 1;
+  display: grid;
+  align-content: space-evenly;
+  gap: 7px;
+}
+.comparison-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 17px;
+}
+.comparison-name { min-width: 0; overflow-wrap: anywhere; }
+.comparison-count { color: var(--color-muted-text); font-size: 11px; }
+.comparison-track {
+  width: 100%;
+  height: 9px;
+  appearance: none;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-secondary);
+  overflow: hidden;
+  accent-color: var(--color-primary);
+}
+.comparison-track::-webkit-progress-bar { background: var(--color-secondary); }
+.comparison-track::-webkit-progress-value { background: var(--color-primary-soft); border-radius: var(--radius-pill); }
+.comparison-track::-moz-progress-bar { background: var(--color-primary-soft); border-radius: var(--radius-pill); }
+.comparison-value {
+  min-width: 36px;
+  text-align: right;
+  color: var(--color-primary-soft);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Compact factual record lists: assignments, attendance and GPA review. */
+.role-list {
+  display: grid;
+  flex: 1;
+  align-content: space-evenly;
+}
+.role-list-item {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+}
+.role-list-item + .role-list-item { border-top: 1px solid var(--color-border); }
+.role-list-title { font-size: 14px; line-height: 18px; overflow-wrap: anywhere; }
+.role-list-detail { font-size: 12px; line-height: 15px; color: var(--color-muted-text); overflow-wrap: anywhere; }
+.role-list-value { text-align: right; font-size: 14px; color: var(--color-primary-soft); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.role-list-value .role-list-detail { text-align: right; }
+.role-list-value .status-badge { padding: 2px 7px; font-size: 11px; }
+.role-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 8px;
+  padding: 7px 10px;
+  background: var(--color-background);
+  border-radius: 16px;
+}
+.role-summary strong { display: block; font-size: 22px; font-weight: 500; line-height: 25px; }
+.role-summary .stat-label { font-size: 11px; line-height: 15px; }
+.role-notice-value { margin: 5px 0; color: var(--color-primary-soft); font-size: 24px; font-weight: 500; line-height: 28px; }
+.role-overview .notice-card .notice-description { overflow-wrap: anywhere; }
+.role-overview .notice-card .role-link { margin-top: auto; padding-top: 8px; }
+.role-overview .notice-card .notice-title { line-height: 20px; }
+.role-overview .student-total h2 { line-height: 22px; }
+
+/* Desktop uses the same three-card upper row and three-card lower row as
+   the admin Overview; only visual details within cards differ. */
+@media (min-width: 1200px) {
+  .role-overview .role-middle { grid-column: span 4; }
+  .role-overview .performance-card { grid-column: span 5; }
+  .role-overview .upcoming-events { grid-column: span 4; }
+}
+@media (min-width: 1200px) and (min-height: 600px) {
+  .role-overview .course .stat-label { min-height: 16px; }
+  .role-overview .course-name { min-height: 32px; }
+  .role-overview .course-grid { min-height: 0; }
+  .role-overview .role-link { margin-top: 5px; flex-shrink: 0; }
+  .role-overview .role-gauge { min-height: 80px; padding: 4px 0; }
+  .role-overview .gauge-ring { width: min(100%, clamp(88px, 17vh, 156px)); }
+  .role-overview .role-list-item { padding: 3px 0; }
+  .role-overview .role-list { min-height: 0; }
+  .role-overview .role-comparison { gap: 4px; }
+  .role-overview .week-day { padding: 4px 2px; }
+}
+@media (min-width: 1200px) and (min-height: 600px) and (max-height: 660px) {
+  .role-overview .role-summary { margin-bottom: 4px; padding: 5px 8px; }
+  .role-overview .role-summary strong { font-size: 19px; line-height: 21px; }
+  .role-overview .role-list-title, .role-overview .schedule-name { font-size: 13px; line-height: 17px; }
+  .role-overview .role-list-detail, .role-overview .schedule-room { font-size: 11px; line-height: 14px; }
+  .role-overview .schedule-item { padding: 3px 0; }
+  .role-overview .role-notice-value { font-size: 21px; line-height: 24px; }
+}
