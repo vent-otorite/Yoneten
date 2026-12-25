@@ -4,24 +4,24 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Student portal — Overview.">
-    <title>Overview — Yoneten student</title>
+    <title>Overview — Yoneten V8.1 student</title>
     <link rel="icon" href="../assets/icons/graduation-cap.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap">
-    <link rel="stylesheet" href="../css/styles.css">
-    <link rel="stylesheet" href="../css/pages.css">
-    <link rel="stylesheet" href="../css/student.css">
-    <link rel="stylesheet" href="../css/overview.css">
-    <link rel="stylesheet" href="../css/role-overview.css">
-    <link rel="stylesheet" href="../css/university.css">
-    <link rel="stylesheet" href="../css/tablet.css" media="(768px <= width < 1200px)">
-    <link rel="stylesheet" href="../css/phone.css" media="(width < 768px)">
-    <script src="../js/navigation.js" defer></script>
-    <script src="../data/university-seed.js" defer></script>
-    <script src="../js/university-store.js" defer></script>
-    <script src="../js/university-ui.js" defer></script>
-    <script src="../js/student-university.js" defer></script>
+    <link rel="stylesheet" href="../css/styles.css?v=8.1">
+    <link rel="stylesheet" href="../css/pages.css?v=8.1">
+    <link rel="stylesheet" href="../css/student.css?v=8.1">
+    <link rel="stylesheet" href="../css/overview.css?v=8.1">
+    <link rel="stylesheet" href="../css/role-overview.css?v=8.1">
+    <link rel="stylesheet" href="../css/university.css?v=8.1">
+    <link rel="stylesheet" href="../css/tablet.css?v=8.1" media="(768px <= width < 1200px)">
+    <link rel="stylesheet" href="../css/phone.css?v=8.1" media="(width < 768px)">
+    <script src="../js/navigation.js?v=8.1" defer></script>
+    <script src="../data/university-seed.js?v=8.1" defer></script>
+    <script src="../js/university-store.js?v=8.1" defer></script>
+    <script src="../js/university-ui.js?v=8.1" defer></script>
+    <script src="../js/student-university.js?v=8.1" defer></script>
   </head>
   <body class="student-portal school-overview role-overview">
     <div class="yoneten-container">
@@ -30,7 +30,7 @@
         <button class="icon-button sidebar-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation-panel">
           <img src="../assets/icons/menu.svg" alt="">
         </button>
-        <a class="brand" href="index.html">
+        <a class="brand" href="index.html?v=8.1">
           <img class="brand-icon" src="../assets/icons/graduation-cap.svg" alt="">
           Yoneten
         </a>
@@ -42,24 +42,24 @@
             </button>
           </div>
           <nav class="main-navigation" aria-label="Student navigation">
-            <a class="navigation-link navigation-link--active" href="index.html" aria-current="page"><span class="navigation-icon navigation-icon--overview" aria-hidden="true"></span>Overview</a>
-            <a class="navigation-link" href="courses.html"><span class="navigation-icon navigation-icon--courses" aria-hidden="true"></span>Courses</a>
-            <a class="navigation-link" href="timetable.html"><span class="navigation-icon navigation-icon--timetable" aria-hidden="true"></span>Timetable</a>
-            <a class="navigation-link" href="assignments.html"><span class="navigation-icon navigation-icon--assignments" aria-hidden="true"></span>Assignments</a>
-            <a class="navigation-link" href="results.html"><span class="navigation-icon navigation-icon--results" aria-hidden="true"></span>Results</a>
-            <a class="navigation-link" href="profile.html"><span class="navigation-icon navigation-icon--profile" aria-hidden="true"></span>Profile</a>
+            <a class="navigation-link navigation-link--active" href="index.html?v=8.1" aria-current="page"><span class="navigation-icon navigation-icon--overview" aria-hidden="true"></span>Overview</a>
+            <a class="navigation-link" href="courses.html?v=8.1"><span class="navigation-icon navigation-icon--courses" aria-hidden="true"></span>Courses</a>
+            <a class="navigation-link" href="timetable.html?v=8.1"><span class="navigation-icon navigation-icon--timetable" aria-hidden="true"></span>Timetable</a>
+            <a class="navigation-link" href="assignments.html?v=8.1"><span class="navigation-icon navigation-icon--assignments" aria-hidden="true"></span>Assignments</a>
+            <a class="navigation-link" href="results.html?v=8.1"><span class="navigation-icon navigation-icon--results" aria-hidden="true"></span>Results</a>
+            <a class="navigation-link" href="profile.html?v=8.1"><span class="navigation-icon navigation-icon--profile" aria-hidden="true"></span>Profile</a>
           </nav>
         </div>
         <div class="sidebar-backdrop" aria-hidden="true"></div>
         <div class="header-actions">
-          <a class="user-profile" href="profile.html" aria-label="Open student profile">
+          <a class="user-profile" href="profile.html?v=8.1" aria-label="Open student profile">
             <span class="user-avatar">AK</span>
             <div class="user-details">
               <p class="user-name">Ayesha Khan</p>
               <p class="user-role">Student</p>
             </div>
           </a>
-          <a class="icon-button" href="../index.html" aria-label="Log out" title="Return to sign in">
+          <a class="icon-button" href="../index.html?v=8.1" aria-label="Log out" title="Return to sign in">
             <img src="../assets/icons/log-out.svg" alt="">
           </a>
         </div>
@@ -76,12 +76,12 @@
             <span class="card-icon"><img src="../assets/icons/courses.svg" alt=""></span>
           </div>
           <div class="course-grid" id="personal-overview-progress"></div>
-          <a class="role-link" href="courses.html">View courses <img src="../assets/icons/arrow-right.svg" alt=""></a>
+          <a class="role-link" href="courses.html?v=8.1">View courses <img src="../assets/icons/arrow-right.svg" alt=""></a>
         </section>
         <section class="dashboard-card role-card role-middle">
           <div class="card-header"><div class="card-heading"><h2>Lecture schedule</h2><p id="personal-overview-lecture-label" class="card-subtitle">Assigned lectures</p></div><span class="card-icon"><img src="../assets/icons/calendar-days.svg" alt=""></span></div>
           <ul id="personal-overview-lectures" class="role-list"></ul>
-          <a class="role-link" href="timetable.html">Full timetable <img src="../assets/icons/arrow-right.svg" alt=""></a>
+          <a class="role-link" href="timetable.html?v=8.1">Full timetable <img src="../assets/icons/arrow-right.svg" alt=""></a>
         </section>
         <div class="notice-column">
           <section class="dashboard-card role-card notice-card">
@@ -94,7 +94,7 @@
           </div>
             <p class="notice-title" id="personal-next-title">Next assigned lecture</p>
             <p class="notice-description" id="personal-next-description">Choose the timetable.</p>
-          <a class="role-link" href="timetable.html">View course schedule <img src="../assets/icons/arrow-right.svg" alt=""></a>
+          <a class="role-link" href="timetable.html?v=8.1">View course schedule <img src="../assets/icons/arrow-right.svg" alt=""></a>
           </section>
           <section class="dashboard-card student-total">
             <div>
@@ -118,7 +118,7 @@
             </div>
           </div>
           <p class="gauge-caption" id="personal-attendance-caption">Original sample attendance baseline</p>
-          <a class="role-link" href="results.html">View attendance <img src="../assets/icons/arrow-right.svg" alt=""></a>
+          <a class="role-link" href="results.html?v=8.1">View attendance <img src="../assets/icons/arrow-right.svg" alt=""></a>
         </section>
         <section class="dashboard-card role-card performance-card">
           <div class="card-header">
@@ -155,7 +155,7 @@
               <span class="comparison-value">95%</span>
             </li>
           </ul>
-          <a class="role-link" href="results.html">View results <img src="../assets/icons/arrow-right.svg" alt=""></a>
+          <a class="role-link" href="results.html?v=8.1">View results <img src="../assets/icons/arrow-right.svg" alt=""></a>
         </section>
         <section class="dashboard-card role-card upcoming-events">
           <div class="card-header">
@@ -195,7 +195,7 @@
               <div class="role-list-value"><span class="status-badge assignment-status" data-state="submitted">Submitted</span></div>
             </li>
           </ul>
-          <a class="role-link" href="assignments.html">View all assignments <img src="../assets/icons/arrow-right.svg" alt=""></a>
+          <a class="role-link" href="assignments.html?v=8.1">View all assignments <img src="../assets/icons/arrow-right.svg" alt=""></a>
         </section>
       </main>
     </div>

@@ -23,19 +23,134 @@ const UniversityUI = (() => {
   };
   const courseText=(state,o)=>{const c=University.course(state,o.courseCode);return c.code+' · '+c.name;};
   const dateText=value=>new Date(value+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
-  const selectFields = () => `<div class="workflow-fields" data-picker>
-    <label class="field">Course<select data-pick="course" required></select></label>
-    <label class="field" data-field="batch" hidden>Batch<select data-pick="batch" required disabled></select></label>
-    <label class="field" data-field="session" hidden>Academic session / semester<select data-pick="session" required disabled></select></label>
-  </div>`;
+  // The administrator keeps the regular dropdowns. Teachers get a search
+  // button beside each dropdown, without changing the course selection flow.
+  const selectFields = () => {
+    if(document.body?.dataset?.portal!=='teacher') return `<div class="workflow-fields" data-picker>
+      <label class="field">Course<select data-pick="course" required></select></label>
+      <label class="field" data-field="batch" hidden>Batch<select data-pick="batch" required disabled></select></label>
+      <label class="field" data-field="session" hidden>Academic session / semester<select data-pick="session" required disabled></select></label>
+    </div>`;
+
+    const field = (key,label,searchLabel,hidden=false) => `<div class="field" data-field="${key}" ${hidden?'hidden':''}>
+      <label for="picker-${key}">${label}</label>
+      <div class="picker-select-row">
+        <select id="picker-${key}" data-pick="${key}" required ${hidden?'disabled':''}></select>
+        <button type="button" class="icon-button picker-search-button" data-search-toggle aria-label="Search ${searchLabel}" aria-expanded="false" aria-controls="picker-search-${key}">
+          <img src="assets/icons/search.svg" alt="">
+        </button>
+      </div>
+      <div class="picker-search-panel" id="picker-search-${key}" data-search-panel hidden>
+        <input type="search" data-search-input aria-label="Search ${searchLabel}" placeholder="Search ${searchLabel}..." autocomplete="off">
+        <p class="picker-search-count" data-search-count aria-live="polite"></p>
+        <div class="picker-search-results" data-search-results></div>
+      </div>
+    </div>`;
+    return `<div class="workflow-fields searchable-picker" data-picker data-searchable-picker>
+      ${field('course','Course','courses')}
+      ${field('batch','Batch','batches',true)}
+      ${field('session','Academic session / semester','sessions',true)}
+    </div>`;
+  };
+
+  // Search the currently available options only. Choosing a result triggers
+  // the normal change event, including the unsaved-attendance confirmation.
+  function mountPickerSearch(root) {
+    const picker=root.querySelector('[data-searchable-picker]');
+    if(!picker)return ()=>{};
+    const closeHandlers=[];
+    const closeAll=()=>closeHandlers.forEach(close=>close());
+
+    picker.querySelectorAll('[data-field]').forEach(field=>{
+      const select=field.querySelector('select');
+      const button=field.querySelector('[data-search-toggle]');
+      const panel=field.querySelector('[data-search-panel]');
+      const input=field.querySelector('[data-search-input]');
+      const count=field.querySelector('[data-search-count]');
+      const results=field.querySelector('[data-search-results]');
+      // Keep the normal select usable even if a search control is missing.
+      if(!select||!button||!panel||!input||!count||!results)return;
+      let matches=[];
+
+      function close(){
+        panel.hidden=true;
+        button.setAttribute('aria-expanded','false');
+        input.value='';
+        count.textContent='';
+        results.replaceChildren();
+        matches=[];
+      }
+      closeHandlers.push(close);
+
+      function choose(value){
+        if(value!==select.value){
+          select.value=value;
+          select.dispatchEvent(new Event('change',{bubbles:true}));
+        }
+        closeAll();
+        select.focus();
+      }
+
+      function filter(){
+        const terms=input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+        matches=Array.from(select.options).filter(option=>{
+          const label=((option.label||option.textContent)+' '+option.value).toLowerCase();
+          return option.value&&!option.disabled&&terms.every(term=>label.includes(term));
+        });
+        results.replaceChildren();
+        count.textContent=matches.length?matches.length+' matching option'+(matches.length===1?'':'s'):'No matching options';
+        matches.forEach(option=>{
+          const result=document.createElement('button');
+          result.type='button';
+          result.className='picker-search-result';
+          result.textContent=option.label||option.textContent;
+          result.setAttribute('aria-pressed',String(option.value===select.value));
+          if(option.value===select.value)result.classList.add('is-selected');
+          result.addEventListener('click',()=>choose(option.value));
+          results.append(result);
+        });
+      }
+
+      button.addEventListener('click',()=>{
+        const wasOpen=!panel.hidden;
+        closeAll();
+        if(wasOpen||select.disabled)return;
+        panel.hidden=false;
+        button.setAttribute('aria-expanded','true');
+        filter();
+        input.focus();
+      });
+      input.addEventListener('input',filter);
+      input.addEventListener('keydown',event=>{
+        if(event.key==='Enter'){
+          event.preventDefault();
+          if(matches.length===1)choose(matches[0].value);
+        }
+        if(event.key==='ArrowDown'){
+          const first=results.querySelector('button');
+          if(first){event.preventDefault();first.focus();}
+        }
+      });
+      field.addEventListener('keydown',event=>{
+        if(event.key==='Escape'&&!panel.hidden){
+          event.preventDefault();
+          close();
+          button.focus();
+        }
+      });
+    });
+    return closeAll;
+  }
   // Select the subject, then the batch, then the session. A session identifies
   // exactly one offering; all downstream actions use the offering's stable ID.
   function mountPicker(root,getOfferings,onChange,initialId='',beforeChange=null) {
     const c=root.querySelector('[data-pick="course"]'),b=root.querySelector('[data-pick="batch"]'),s=root.querySelector('[data-pick="session"]');
+    const resetSearch=mountPickerSearch(root);
     let offeringId='', previous={course:'',batch:'',session:''};
     const show=(select,visible)=>{select.closest('[data-field]').hidden=!visible;select.disabled=!visible;};
     function context(){const state=University.read();return {state,offerings:getOfferings(state)};}
     function render(values,notify=true) {
+      resetSearch();
       const {state,offerings}=context();
       const courseIds=[...new Set(offerings.map(o=>o.courseCode))];
       options(c,courseIds.map(id=>({value:id,label:University.course(state,id).code+' · '+University.course(state,id).name})),'Choose a course',values.course);

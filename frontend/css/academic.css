@@ -1,0 +1,78 @@
+/* Class cards, management toolbar and academic tables — existing theme tokens. */
+.management-toolbar { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+.management-toolbar .student-search { flex:1 1 260px; max-width:none; min-width:0; margin:0; }
+.toolbar-button { min-height:44px; white-space:nowrap; }
+.toolbar-button img { width:16px; height:16px; }
+.management-options { display:grid; gap:12px; border-top:1px solid var(--color-border); padding-top:14px; margin-top:14px; }
+.management-options > .secondary-button { justify-self:start; }
+.management-options > .field { max-width:320px; }
+.class-card-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); gap:var(--dashboard-gap,16px); }
+.class-card { display:flex; flex-direction:column; min-width:0; gap:20px; padding:22px; border:1px solid var(--color-border); text-decoration:none; transition:border-color 140ms,background 140ms; }
+.class-card:hover,.class-card:focus-visible { border-color:var(--color-primary-soft); background:color-mix(in srgb,var(--color-card) 92%,var(--color-primary)); }
+.class-card .card-header { align-items:center; margin:0; }
+.class-card h2 { font-size:clamp(21px,2vw,27px); font-weight:500; overflow-wrap:anywhere; line-height:1.2; margin-bottom:5px; }
+.class-icon { display:grid; place-items:center; width:52px;height:52px; background:var(--color-secondary); border:1px solid var(--color-border); border-radius:16px; }
+.class-icon img { width:25px; height:25px; }
+.class-code { color:var(--color-primary-soft); font-size:13px; }
+.class-details { display:grid; gap:8px; margin:0; }
+.class-details div { display:flex; justify-content:space-between; gap:12px; font-size:13px; }
+.class-details dt { color:var(--color-muted-text); }
+.class-details dd { margin:0; text-align:right; overflow-wrap:anywhere; }
+.class-card-footer { display:flex; justify-content:space-between; align-items:center; gap:10px; border-top:1px solid var(--color-border); padding-top:14px; margin-top:auto; font-size:13px; color:var(--color-muted-text); }
+.class-card-footer img { width:19px;height:19px; }
+.empty-grid { grid-column:1/-1; }
+.grade-heading { margin-top:20px; }
+.grade-table { min-width:830px; }
+.grade-table .student-link { font-weight:500; color:var(--color-primary-soft); text-decoration:underline; text-underline-offset:3px; }
+.grade-table .student-link:hover { color:var(--color-text); }
+.plus-symbol { font-size:21px; line-height:1; }
+.grade-category { margin:16px 0 0; padding:16px; border:1px solid var(--color-border); border-radius:18px; background:var(--color-background); }
+.grade-category h3 { font-size:17px;font-weight:500; }
+.grade-category .workflow-table { min-width:650px; }
+.grade-component + .grade-component { margin-top:22px; }
+.grade-component h3 { font-size:18px;font-weight:500; }
+.grade-category .workflow-top { margin-bottom:6px; }
+.grade-category .workflow-subtitle { overflow-wrap:anywhere; }
+.clo-list { display:grid; gap:10px; }
+.clo-row { display:grid; grid-template-columns:minmax(125px,1fr) minmax(80px,1fr) minmax(85px,auto); gap:12px; align-items:center; padding:12px; background:var(--color-background); border-radius:14px; }
+.clo-row p { margin:0; }
+.clo-meter { width:100%; height:9px; accent-color:var(--color-primary); }
+.clo-text { font-size:13px; color:var(--color-muted-text); }
+.clo-achieved { color:#b4e0b8; }
+.clo-warning { color:#f2c981; }
+.clo-missing { color:var(--color-muted-text); }
+.academic-dialog { width:min(calc(100% - 24px),960px); }
+.assessment-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.assessment-fields .full-field { grid-column:1/-1; }
+.clo-allocation { display:grid; gap:8px; }
+.clo-allocation-row { display:grid; grid-template-columns:minmax(0,1fr) minmax(90px,120px); gap:12px; align-items:center; border:1px solid var(--color-border); border-radius:12px; padding:10px; }
+.clo-check { display:flex; align-items:center; gap:8px; min-width:0; }
+.clo-check input { width:18px; height:18px; min-height:0; accent-color:var(--color-primary); flex:none; }
+.bulk-grid { margin-top:14px; }
+.bulk-grid .workflow-table { min-width:570px; }
+.bulk-grid td { min-width:105px; }
+.bulk-grid .field input,.bulk-grid .field select { min-width:100px; padding:8px; }
+.mark-total { font-variant-numeric:tabular-nums; font-weight:500; }
+.inline-note { margin:10px 0; font-size:13px; color:var(--color-muted-text); }
+.shared-assessment-row { padding:12px 0; border-top:1px solid var(--color-border); display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+.shared-assessment-row > div:first-child { flex:1; min-width:180px; overflow-wrap:anywhere; }
+.assessment-pencil { width:36px; height:36px; }
+.assessment-pencil span { font-size:21px; line-height:1; }
+@media (width < 1200px) {
+  .management-toolbar .student-search { flex-basis:100%; }
+  .class-card-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); }
+}
+@media (width < 768px) {
+  .management-toolbar { gap:8px; }
+  .management-toolbar .toolbar-button { flex:1 1 auto; }
+  .class-card-grid { grid-template-columns:1fr; }
+  .class-card { padding:18px; }
+  .clo-row { grid-template-columns:minmax(0,1fr) auto; }
+  .clo-row .clo-meter { grid-column:1/-1; grid-row:2; }
+  .assessment-fields { grid-template-columns:1fr; }
+  .academic-dialog { padding:16px; }
+  .grade-category { padding:12px; }
+}
+.legacy-results > summary { cursor:pointer; color:var(--color-muted-text); }
+.legacy-results[open] > summary { margin-bottom:18px; }
+.academic-history-totals .register-total strong,#individual-summary .register-total strong { font-size:clamp(18px,2vw,25px); overflow-wrap:anywhere; }

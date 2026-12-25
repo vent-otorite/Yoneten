@@ -143,3 +143,40 @@
 }
 
 .workflow-dialog .workflow-fields { grid-template-columns: minmax(0,1fr); }
+
+/* Searchable selectors in the teacher Students and Attendance panels. */
+.searchable-picker { align-items: start; }
+.picker-select-row {
+  display: grid; grid-template-columns: minmax(0, 1fr) 44px; gap: 6px;
+  align-items: center; min-width: 0;
+}
+.picker-select-row .picker-search-button {
+  width: 44px; height: 44px; border: 1px solid var(--color-border);
+  border-radius: 14px; background: var(--color-background);
+}
+.picker-search-button:hover,
+.picker-search-button[aria-expanded="true"] {
+  border-color: var(--color-primary-soft); background: var(--color-hover);
+}
+.picker-search-button img { width: 18px; height: 18px; }
+.picker-search-panel {
+  display: grid; gap: 8px; padding: 10px;
+  background: var(--color-background); border: 1px solid var(--color-border);
+  border-radius: 14px; min-width: 0;
+}
+.picker-search-count { font-size: 12px; color: var(--color-muted-text); }
+.picker-search-results {
+  display: grid; grid-template-columns: minmax(0,1fr);
+  gap: 4px; min-width: 0; max-height: 224px;
+  overflow-y: auto; overflow-x: hidden;
+}
+.picker-search-result {
+  width: 100%; min-width: 0; min-height: 40px; padding: 8px 10px; border-radius: 10px;
+  border: 1px solid transparent; color: var(--color-text);
+  text-align: left; overflow-wrap: anywhere;
+}
+.picker-search-result:hover,
+.picker-search-result:focus-visible { background: var(--color-hover); }
+.picker-search-result.is-selected {
+  background: var(--color-secondary); border-color: var(--color-primary-soft);
+}

@@ -7,7 +7,8 @@
   const teacherId=admin?null:TeacherContext.id;
   let offeringId='',selectedDate='',lectureId='',draft={},dirty=false,month=new Date();
   const workspace=byId('calendar-workspace'), registerPanel=byId('register-panel');
-  const pickerRoot=byId('offering-picker');pickerRoot.innerHTML=UI.selectFields();
+  const pickerRoot=byId('offering-picker');
+  if(admin)pickerRoot.innerHTML=UI.selectFields();
   function available(state){
     return state.lectures.filter(l=>l.offeringId===offeringId &&
       (admin?(l.status==='Scheduled'||(l.status==='Cancelled'&&University.register(state,l.id))):(l.status==='Scheduled'&&l.teacherId===teacherId)));
@@ -23,13 +24,20 @@
     }
     const state=University.read(),o=University.offering(state,id);
     byId('calendar-title').textContent=UI.courseText(state,o);
-    byId('calendar-subtitle').textContent=University.cohortLabel(University.cohort(state,o.cohortId));
+    byId('calendar-subtitle').textContent=admin?University.cohortLabel(University.cohort(state,o.cohortId)):Academic.classLabel(state,o);
     const dates=available(state).map(l=>l.date).sort();
     const initial=dates.find(d=>d>=University.today())||dates[dates.length-1]||University.today();
     month=new Date(initial+'T12:00:00');month.setDate(1);
     renderCalendar();renderTimes();
   }
-  UI.mountPicker(pickerRoot,state=>admin?state.offerings:University.teacherOfferings(state,teacherId),setOffering,new URLSearchParams(location.search).get('offering')||'',discard);
+  if(admin){
+    UI.mountPicker(pickerRoot,state=>state.offerings,setOffering,new URLSearchParams(location.search).get('offering')||'',discard);
+  }else{
+    const selected=TeacherContext.requireClass();
+    if(!selected)return;
+    byId('attendance-back').href=TeacherContext.link('teacher-class.html',selected.id);
+    setOffering(selected.id);
+  }
   function renderCalendar(){
     const state=University.read(),lectures=available(state),byDate=new Map();
     lectures.forEach(l=>{if(!byDate.has(l.date))byDate.set(l.date,[]);byDate.get(l.date).push(l);});

@@ -1,138 +1,319 @@
-# Yoneten University — v7
+# Yoneten University — V8.1
 
-A responsive university management frontend written in understandable HTML, CSS and vanilla JavaScript. It uses the existing dark/purple Overview design, desktop dock, tablet sidebar and phone drawer.
+A responsive, dependency-free HTML/CSS/vanilla JavaScript university frontend.
+V8 is a major release based on V7 and the teacher selector fix. It keeps the
+dark purple design, full-page layout, desktop navigation dock, tablet sidebar,
+phone drawer and existing administrator, teacher and student dashboards.
 
-## Run the website
+## Run and upgrade
 
-**Use a local HTTP server for this version.** The different pages must share the same browser origin for enrollment, faculty, lecture and attendance edits to persist across role switches.
+**Corrected build:** the V8.1 ZIP contains the complete project. Stop any previous
+Yoneten HTTP server with Ctrl+C before starting the new release. Do not clear
+browser storage or delete your old copy.
 
-1. Extract the ZIP.
-2. Open a terminal in the extracted `Yoneten-v7` folder.
+1. Extract Yoneten-v8.1.zip into a new directory.
+2. Open a terminal inside the extracted Yoneten-v8.1 folder.
 3. Run:
 
-```sh
-python3 -m http.server 8000
+   ```sh
+   python3 serve.py
+   ```
+
+4. Open http://localhost:8000/ in your browser. Press Ctrl+Shift+R once.
+5. The sign-in page and browser tab must show **V8.1**. If you still see V7 or
+   V8, an old server or old folder is still open. Stop that server and use
+   serve.py from the newly extracted release.
+
+serve.py serves its own directory regardless of shell working directory, adds
+no-store response headers, and reports if an existing process is using port 8000.
+All local script/stylesheet links include the V8.1 release identifier to
+prevent mixed cached copies. If your earlier project used a different port,
+run python3 serve.py --port YOUR_PORT and use the same hostname and port.
+
+Use the same host, protocol, port and browser profile as V7 to retain existing
+local records. The storage key is intentionally still **yoneten-university-v7**.
+V8 extends the saved university record with an optional academic object on the
+first grading write. It does not reset enrollment, faculty, lecture or attendance
+records. If you change the port or browser profile, the data will be separate.
+Do not delete your original V7 folder or erase browser storage to install V8.
+
+Choose Administrator, Teacher or Student. For a useful teacher demo, choose
+**Mr. Imran**: there are three assigned offerings, including Mathematics in two
+different batches. The source data contains sample students and courses but no
+verified assessment-level marks, credit hours, sections or official CLO text.
+
+## Teacher workflow
+
+### Student Management
+
+The old Students and Attendance navigation entries are replaced by **Student
+Management**; Grades is now a contextual action rather than a separate entry.
+Overview and Courses remain. The landing page shows clickable cards for the
+teacher's assigned course offerings.
+
+- Search by course code/name, batch, session, semester or section.
+- Filter optionally by course, batch, academic session or section.
+- Sort by course, batch or number of students.
+- Open a card to reach the class's dedicated student list.
+- The student-list toolbar has Search, Filter, Sort, Attendance and Grades.
+  Filters cover university status and saved attendance; sort by name, roll
+  number or attendance. The university's student ID is used as roll number
+  because no separate official roll-number field exists.
+
+The selected offering ID is carried in the URL together with the demo teacher
+ID. The old teacher-students.html?offering=... bookmark redirects to the
+appropriate class page if the teacher is assigned to it. Unknown or unassigned
+class IDs return to Student Management. Faculty can still access class pages
+from the existing Courses panel.
+
+### Attendance
+
+Choose a class, then Attendance. The exact V7 calendar, lecture-time selection,
+student register, Present/Absent/Leave controls, Mark all present, unsaved
+draft confirmation, save operation and historical marks are retained.
+The teacher does not select the course, batch or session again. The administrator
+Attendance panel continues to use the existing progressive dropdowns and can
+see archived registers. Each lecture has its own independent register.
+
+### Grades
+
+Choose a class, then Grades. The main table uses the actual enrolled roster,
+with category contributions, total, rounded result, grade and grade points.
+A category is pending until all assessments currently defined in that category
+have been marked (unless its configured weight is zero). The course grade stays
+pending until every positive-weight category is complete. Adding further
+assessments may change the calculated result; this prototype does not publish
+or lock final examination results.
+
+- Click **+ Assessment / bulk marks** to create a shared assessment or select an
+  existing one. Specify name, category, Bloom taxonomy level, total marks and
+  one or more CLOs. If the course has separate theory/lab components, choose
+  its component.
+- Allocate maximum marks to selected CLOs. With one CLO the allocation is
+  automatic; with several, the allocations must sum to the assessment total.
+- Choose **Prepare mark fields**. Enter per-CLO obtained marks for each student.
+  A student's obtained total is the sum of those marks. The fields support
+  decimal values, Tab and Enter (next row in the same marks column).
+- Typing a mark sets status Marked. A confirmed zero is a valid numeric mark.
+  Absent is a distinct explicit status that contributes zero; Unentered
+  creates no mark record. The store rejects negative, nonnumeric, missing or
+  above-maximum entered marks. Changes are validated as a batch before write.
+- Save. Each individual student's record immediately uses the same assessment
+  definition and stored marks. Select a student in the Grades table to view
+  the Midterm, Sessional and Final tables with raw and weighted totals.
+- The individual + action supports new assessment definitions (visible to the
+  entire class, with marks only for the selected student) or existing definitions.
+- Pencil icons beside individual assessment rows edit that student's marks.
+  The shared-assessment area in the main Grades view offers a separate pencil
+  action for editing a definition class-wide. Shared edits cannot invalidate
+  existing awarded marks, and cannot change CLO membership once marks exist.
+  Use **Enter marks** for bulk changes to an existing assessment.
+
+A new assessment makes every currently enrolled student's result pending for
+that assessment until the teacher enters marks or explicitly marks absence.
+No existing marks are fabricated or converted from the old sample GPA/score.
+
+## Academic rules
+
+### Grading and weightages
+
+Defaults are the supplied Midterm 35%, Sessional 25%, Final 40%. Each complete
+category contributes (raw obtained / raw available) × weight. The course is
+the sum of weighted contributions. When theory and laboratory are configured,
+each component is calculated separately and combined by its credit hours.
+Internal values retain precision; the final percentage is rounded upward
+before applying the supplied absolute Punjab University scale:
+
+| Minimum rounded % | Grade | Points |
+|---:|---|---:|
+| 85 | A | 4.00 |
+| 80 | A- | 3.70 |
+| 75 | B+ | 3.30 |
+| 70 | B | 3.00 |
+| 65 | B- | 2.70 |
+| 61 | C+ | 2.30 |
+| 58 | C | 2.00 |
+| 55 | C- | 1.70 |
+| 50 | D | 1.00 |
+| 0 | F | 0.00 |
+
+No relative curves are applied.
+
+### CLO and OBE
+
+Cognitive C1–C6, psychomotor P1–P7 and affective A1–A5 levels are supported.
+CLO identifiers, official descriptions, taxonomy mapping and PLO mapping are
+configurable. The configuration has 12 PLO identifiers and a field for official
+PEOs and PLO-to-PEO mappings; the provided brief did not include official wording
+or program-specific mappings. The fallback three CLO identifiers per course
+are **placeholders** until approved definitions are entered. No official CLO
+descriptions are invented.
+
+Individual attainment = evaluated obtained CLO marks / evaluated available CLO
+marks × 100. Unentered marks are excluded from evaluated totals and shown as
+pending; explicit absence is zero, so it is evaluated. Default individual
+achievement threshold is 50%. Class attainment = achieving evaluated students /
+all eligible evaluated students. W/FW students are excluded from active cohort
+CLO reporting; students without evaluated marks are not counted. Default cohort
+target is 65%, and below-target outcomes are marked for CQI review.
+
+CLO results are separate from course percentages and grades. If a course
+explicitly configures requiresAllCLO:true, an otherwise complete result with
+unachieved/unassessed CLOs is flagged Review and its grade points are held
+pending academic review. This does not silently change its absolute percentage
+or invent an alternative letter-grade conversion. CLO results are not part of
+the transcript-like student result history.
+
+### Academic office configuration
+
+Edit **data/academic-config.js** to add approved details. These are configuration
+values, not teacher-editable inputs, to preserve academic authority boundaries.
+The file contains an example (commented out) of a 3+1 course with theory/lab
+weights. For example, after verifying the official values:
+
+```js
+courses: {
+  'CS-150': {
+    creditHours: 4,
+    components: [
+      {id:'theory', label:'Theory', credits:3,
+       weights:{Midterm:35, Sessional:25, Final:40}},
+      {id:'lab', label:'Laboratory', credits:1,
+       weights:{Midterm:20, Sessional:40, Final:40}}
+    ],
+    cohortTarget: 65,
+    requiresAllCLO: false
+  }
+}
 ```
 
-Open `http://localhost:8000/` in your browser. Stop the server with Ctrl+C. Use the same host and port each time to keep your saved demo changes. Opening HTML files directly may prevent the different pages from sharing browser storage.
+The example numbers demonstrate configuration only — they are not official
+credit or weightage data. Use offerings for overrides, e.g. section and
+withdrawalDeadline, approved CLOs, and course-specific weights. The actual
+source dataset has no sections; until configured, the card reads "Not specified".
+Each component's weights must sum to 100. When multiple components exist, their
+credits must be configured. Configure components and CLO membership before
+creating assessments; an incompatible later config is rejected instead of
+silently orphaning existing results.
 
-Choose **Administrator**, **Teacher**, or **Student** at the sign-in screen. Teacher sign-in lists the active faculty records. Try **Mr. Imran** first: the sample includes Mathematics in two different batches/semesters, and Computer Science in another assigned offering.
+### Administrator Grades and student Results
 
-## How the workflows connect
+The existing Administrator Grades panel now shows calculated course results
+and a student's academic history. The old sample GPA chart is retained under a
+collapsed, clearly labelled reference section. Only the admin UI offers an
+official status dialog; teachers cannot set transcript codes.
 
-The model separates a catalog course (subject) from a **course offering**, which is the combination of a course, batch and academic session/semester. A scheduled lecture belongs to one offering, one teacher, one date, and one time interval. Attendance is saved against its unique lecture ID, not simply a course name or date.
+- **W**: verified withdrawal before the configured official deadline, excluded
+  from GPA. Without a configured deadline, a W cannot be recorded.
+- **FW**: verified official forced withdrawal. Requires recorded scheduled
+  attendance below 75%, and explicit administrative confirmation. Counts as
+  0.00 grade points.
+- **I**: verified medical/emergency missed final. Requires reason and official
+  confirmation; cannot be set if all recorded final assessments are marked.
+  Held incomplete until the academic office verifies and clears it in the
+  next semester. Official actions are logged; clearing needs a reason too.
+  No automatic withdrawal, promotion or enrollment removal is triggered.
 
-### Administrator — Students
+GPA and CGPA use credit-hour-weighted points. Unknown official credits prevent
+a fabricated GPA; known completed courses may show a provisional calculation.
+Incomplete grades are excluded from the calculated denominator and academic
+status remains pending while records are incomplete. History keeps all attempts,
+replacing an eligible D, C-, F (including FW as fail) attempt in CGPA with the
+new graded attempt; an unexpected duplicate passing attempt is flagged for
+review. Promotion rules use the supplied semester 1 GPA thresholds 2.00/1.50
+and semester 2+ CGPA thresholds 2.00/1.70; they are informational rather than
+automated academic actions.
 
-1. Open Students.
-2. Choose a course, then a batch, then its session/semester.
-3. View or search the active roster.
-4. Add student: enroll an existing eligible student from that cohort, or create a new student with an ID, name and optional email.
-5. Remove: choose a reason and select either the current course session only, or withdrawal from the university (all active enrollments for that student). Removed enrollments remain in the history. A university withdrawal sets the student status to Withdrawn. Course-only removal can be reversed by re-enrolling an eligible student.
+Student Results now displays the demo student's recorded course results,
+GPA/CGPA and academic history. The old static sample results remain collapsed
+as reference only. Saved attendance history and timetable remain connected.
+No student private CLO report appears on this academic-history view.
 
-### Administrator — Teachers
+## Existing V7 administration
 
-1. Open Teachers (the old Courses panel).
-2. Add teacher: enter name, optional email, and choose Visiting or Permanent faculty.
-3. Click **Assign lecture** on a faculty member.
-4. Choose the course, batch, academic session/semester, date (native browser calendar), start/end times and optional classroom.
-5. Save. The lecture appears in that faculty member's course list. The same teacher can have multiple lectures, subjects and cohorts.
-6. **Edit** changes the selected lecture, including course/session and date/time. **Delete** cancels one lecture. **Remove session** cancels every scheduled lecture for that teacher and offering. Removal requires a reason.
-7. Remove teacher: select a reason. The inactive record is retained and its scheduled lectures are cancelled. It no longer appears at teacher sign-in.
+Administrator Students still supports course/batch/session roster, enroll,
+remove or re-enroll, university withdrawal with reasons, and enrollment history.
+Administrator Teachers still supports visiting/permanent faculty, adding and
+removing faculty, assigning/editing/cancelling lectures and sessions, and overlap
+validation. Existing register history survives schedule and enrollment edits.
+The teacher only reads current enrolled students and writes assigned lecture
+attendance and class assessment marks.
 
-The store rejects overlapping scheduled times for the same faculty member or the same course offering, duplicate enrollments, invalid dates and end times before start times. It does not yet implement a full university-wide timetable conflict solver across different offerings/electives.
+## Implementation structure and modified files
 
-### Teacher — Courses, Students and Attendance
+New files:
+- teacher-class.html — selected class student list.
+- css/academic.css — responsive class cards, toolbars, grade and CLO UI.
+- data/academic-config.js — academic-office course, grading and OBE configuration.
+- js/academic-store.js — shared assessments, mark validation, calculation,
+  transcript status and academic history.
+- js/teacher-management.js — landing and roster search/filter/sort/context.
+- js/teacher-grading.js — class gradebook, individual records, entry/edit dialogs.
+- js/academic-results.js — admin and student academic results.
+- assets/icons/pencil.svg — assessment editing action.
+- tests/academic.test.js, tests/class-management.test.js — new regression tests.
 
-- **Courses:** lists only offerings with scheduled lectures assigned to the selected teacher. Each course shows its batches, semesters, student counts, exact lecture dates and times.
-- **Students:** choose an assigned course, batch and session to see that roster. The teacher cannot manage enrollment in this view.
-- **Attendance:** choose course → batch → session. The calendar highlights dates with that teacher's assigned lectures. Select a date; if several lectures exist that day, choose the particular time. The register lists the enrolled students and starts unmarked. Select **Present**, **Absent** or **Leave** for each student, then Save attendance. All current enrolled students must be marked before saving. Existing marks are recalled when reopening the same lecture. Marks from different lectures and sessions are independent.
-- **Grades:** shows the supplied overall sample GPAs for the selected course's enrolled students; subject-specific grades have not been supplied.
-- **Overview:** keeps the shared dashboard layout and derives assigned course count, unique enrolled students, pending registers and attendance from the selected teacher's local data.
+Modified:
+- teacher.html, teacher-courses.html, teacher-students.html,
+  teacher-attendance.html, teacher-grades.html — teacher navigation and context.
+- js/teacher-context.js, js/teacher-courses.js, js/lecture-attendance.js —
+  class routing and attendance initialization.
+- grades.html, student/results.html — connected results and official admin codes.
+- js/university-ui.js and css/university.css already include the V7 selector fix.
+- tests/ui-flow.test.js — class-context attendance regression.
+- README.md — updated release and configuration instructions.
 
-The admin Attendance page uses the same workflow for all course offerings and allows viewing archived saved registers as read-only records.
+All other V7 files, original JSON data and existing University storage
+architecture remain. No new dependencies or external datasets added.
 
-### Student portal
+## Automated tests
 
-The existing Ayesha Khan demo identity displays current course enrollments, assigned lecture dates and faculty, and saved personal attendance in Results. Its Overview uses the existing responsive card layout with the connected schedule and course progress. The original sample academic scores, GPA and assignment records remain as historical/demo data; no actual assignment submission or course-specific grade-editing backend is added.
-
-## Historical records and privacy
-
-- Dropping an enrollment never silently deletes previous marks.
-- If a lecture with saved attendance is moved to another course/session/date/time, the old lecture and register are archived and a new scheduled lecture is created. Room-only edits retain the existing register.
-- Faculty and lecture removals cancel active assignments instead of hard-deleting historical marks.
-- Historical attendance is preserved when enrollments change. An open active register uses the current roster; prior marks of removed students are shown separately. This prototype does not reconstruct an effective-date enrollment roster for historical lectures.
-- The personal student view only displays the existing sample student account. Faculty/demo roles are selected locally, **not authenticated**.
-
-**This is a frontend prototype, not a production university system.** Data is persisted in browser `localStorage` under `yoneten-university-v7`; it is not synchronized across devices or concurrent users and is not protected by real authorization. Do not put sensitive real student/faculty records into the demo. Local storage can be cleared by the browser. When unavailable, the store falls back to in-memory records for the current page only.
-
-## Sample data and implementation choices
-
-The original six course names and eight student records, sample scores and reference JSON files remain. The new `data/university-seed.js` is the editable university prototype seed. Because actual university enrollment and faculty schedules were not provided, two illustrative university cohorts were created (Batch 2025/Fall 2026/Semester 3 and Batch 2026/Fall 2026/Semester 1), with sample faculty types, enrollments, assigned dates and times. These mappings are not verified real university records. No external datasets were introduced.
-
-The admin Overview enrollment count and monthly attendance marks are derived from the local model; the pre-existing illustrative trend chart, sample notice/events, top performer and syllabus coverage remain sample values.
-
-## Code structure
-
-```text
-Yoneten-v7/
-├── index.html                    Role selection
-├── teacher-login.html            Choose active demo faculty
-├── overview.html                 Admin Overview
-├── students.html                 Admin enrollment management
-├── teachers.html                 Admin faculty and lecture management
-├── attendance.html               Admin course/lecture attendance
-├── grades.html                   Original sample GPA snapshot
-├── settings.html                 University profile/settings demo
-├── courses.html                  Compatibility redirect to Teachers
-├── teacher.html                  Teacher Overview
-├── teacher-courses.html          Assigned courses, sessions and lectures
-├── teacher-students.html         Course-specific roster
-├── teacher-attendance.html       Calendar and attendance register
-├── teacher-grades.html           Course-specific sample GPA roster
-├── student/                      Personal demo pages
-├── data/
-│   ├── university-seed.js        Shared editable prototype seed
-│   └── *.json                    Original reference datasets
-├── css/
-│   ├── styles.css                Shared theme, cards and navigation
-│   ├── overview.css              Height-aware desktop dashboards
-│   ├── role-overview.css         Role dashboard visuals
-│   ├── pages.css                 Shared internal-page components
-│   ├── login.css                 Role selection
-│   ├── student.css               Student components
-│   ├── university.css            Forms, faculty, calendar and registers
-│   ├── phone.css                 Phone layout
-│   └── tablet.css                Tablet layout
-├── js/
-│   ├── university-store.js       Single shared data model and validation
-│   ├── university-ui.js          Form, selector, dialog and roster helpers
-│   ├── course-roster.js          Admin and teacher roster workflows
-│   ├── faculty.js               Faculty/lecture management
-│   ├── lecture-attendance.js     Calendar and register workflow
-│   ├── teacher-context.js        Demo faculty identity and links
-│   ├── teacher-login.js          Active faculty picker
-│   ├── teacher-courses.js        Assigned offerings
-│   ├── teacher-overview.js       Teacher metrics
-│   ├── admin-overview.js         Connected admin metrics
-│   ├── student-university.js     Personal enrolled courses and saved marks
-│   ├── navigation.js            Responsive sidebar
-│   └── assignments.js           Sample assignment status filter
-├── assets/                      Local icons and chart images
-└── tests/
-    ├── workflow.test.js         Dependency-free data-layer checks
-    └── ui-flow.test.js          Mocked selector/calendar interaction checks
-```
-
-From the project directory, run the included test if Node.js is installed:
+From the project root with Node.js:
 
 ```sh
 node tests/workflow.test.js
 node tests/ui-flow.test.js
+node tests/academic.test.js
+node tests/class-management.test.js
+node tests/html-integration.test.js
 ```
 
-The tests use mock browser storage, so it doesn't change your real demo data. Static checks covered all 20 HTML pages and local references, JavaScript syntax, branding, role navigation and data consistency. The data-layer test covers enrollment, withdrawal, faculty addition/removal, lecture assignments, overlapping schedules, persistence, status validation and historical register retention. The mocked UI test covers teacher-filtered selection, course/batch/session progression, calendar date selection, register scoping and saving each of the three attendance statuses. Live visual and click-through browser testing was unavailable in this environment; please verify the responsive layout in your target browser.
+The tests cover enrollment, faculty, scheduling, teacher/class scope, the
+calendar/register workflow, class and roster search/filter/sort, grade-list and
+individual rendering, shared assessment synchronization, atomic invalid-mark
+rejection, decimal/zero/absence/incomplete entries, absolute grading and
+rounding, multi-CLO allocation and attainment, alternate weights, 3+1 grading,
+transcript codes, persistence, credit-weighted GPA and repeat history. The UI
+tests use simulated DOM interactions. They are not a substitute for a live
+browser accessibility or responsive visual test.
 
-## Limitations / next implementation steps
+## Important limitations
 
-Real sign-in, server-side roles and access control, a database, multi-user synchronization, university-managed course catalog/batch CRUD, effective-date enrollment history, real assignment submissions and grade editing are future backend work. Admin settings, original notices, and some supplied illustrative charts are still sample frontend features. The existing online Outfit font has a system fallback.
+This project is a browser-local frontend prototype, not a production university
+backend. Teacher identity and admin/student roles are demo URL/navigation
+contexts; guards reject unassigned class/student operations in the frontend
+but cannot protect records against a user who can inspect or modify browser
+storage or change demo identity. Real authentication, server-side authorization,
+database and multi-user synchronization are still needed. Do not use real
+sensitive student data in this demo. Existing seed enrollments and schedules
+are illustrative. Official credits, sections, withdrawal deadlines and academic
+outcome definitions must be configured before relying on academic decisions.
+No finalization workflow, formal transcript generation, effective-date enrollment
+history or official appeal/approval backend is provided. The prototype preserves
+removed records but does not reconstruct a past lecture's roster. Browser
+storage is local to the origin and may be cleared by the browser.
+
+V8.1 repair checks: the new html-integration.test.js executes the real HTML
+script references, not substituted page-specific functions. It tests teacher
+login, navigation, search, exact class context, calendar registration, bulk
+entry and decimal/zero/absence handling, invalid entry rejection, individual
+mark editing, shared assessment editing and reopening, plus display in
+administrator Grades and student Results. It uses a lightweight simulated DOM,
+not a browser. An HTTP check also verified that the launcher served the exact
+files from the new release, returned successful local asset/link responses and
+sent no-cache headers. A malformed grading configuration now displays a
+gradebook error without blocking class selection or attendance.
+
+Visual verification in a live browser was unavailable in the execution
+environment. The new CSS uses the existing palette, card and responsive
+breakpoints; please verify actual phone, tablet and desktop presentation.

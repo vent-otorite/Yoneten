@@ -24,13 +24,13 @@ console.log('PASS: progressive course/batch/session chooser and teacher-scoped o
 // Run the actual lecture-attendance page script with the store and simulated UI events.
 const elements=new Map();
 const elem=id=>{if(!elements.has(id))elements.set(id,{id,hidden:false,innerHTML:'',textContent:'',events:{},addEventListener(k,f){this.events[k]=f;},querySelectorAll(){return[];},click(target={}){this.events.click({target:{closest:()=>target}});}});return elements.get(id);};
-let selectOffering;
+
 const U=ctx.U;
-const UI={...ctx.UI,byId:elem,selectFields:()=>'',mountPicker:(root,get,onChange)=>{assert(get(U.read()).every(o=>U.teacherOfferings(U.read(),'T-1001').some(x=>x.id===o.id)));selectOffering=onChange;onChange('');},
+const UI={...ctx.UI,byId:elem,selectFields:()=>'',mountPicker:()=>{throw Error('Teacher attendance must not show a course picker');},
  message:(s)=>{elem('workflow-message').textContent=s||'';},report:(fn,success,onSuccess)=>{try{fn();onSuccess();elem('workflow-message').textContent=success;return true;}catch(e){elem('workflow-message').textContent=e.message;return false;}},storageNotice(){}};
-const flow=vm.createContext({University:U,UniversityUI:UI,TeacherContext:{id:'T-1001'},document:{body:{dataset:{portal:'teacher'}}},location:{search:''},URLSearchParams,Date,window:{confirm:()=>true,addEventListener(){}}});
+const flow=vm.createContext({University:U,UniversityUI:UI,Academic:{classLabel:(state,o)=>U.cohortLabel(U.cohort(state,o.cohortId))},TeacherContext:{id:'T-1001',requireClass:()=>U.teacherOfferings(U.read(),'T-1001').find(o=>o.id==='MTH-201--2025-fall-3'),link:(path,offering)=>path+'?teacher=T-1001&offering='+offering},document:{body:{dataset:{portal:'teacher'}}},location:{search:''},URLSearchParams,Date,window:{confirm:()=>true,addEventListener(){}}});
 vm.runInContext(fs.readFileSync('js/lecture-attendance.js','utf8'),flow);
-selectOffering('MTH-201--2025-fall-3');
+assert(elem('attendance-back').href.includes('teacher-class.html?teacher=T-1001&offering=MTH-201--2025-fall-3'));
 assert(!elem('calendar-workspace').hidden);
 assert(elem('calendar-days').innerHTML.includes('data-date="2026-12-10"'));
 elem('calendar-days').click({dataset:{date:'2026-12-10'},disabled:false});
